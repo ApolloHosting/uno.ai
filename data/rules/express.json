@@ -1,0 +1,51 @@
+{
+  "variant": "Express",
+  "name": "UNO Express",
+  "description": "Official rules for fast-paced, smaller deck UNO Express card game.",
+  "rules": [
+    {
+      "id": "express_deck_size",
+      "topic": "Smaller Deck & Fast Gameplay (45 Cards)",
+      "keywords": [
+        "express",
+        "deck size",
+        "fast",
+        "quick game",
+        "45 cards",
+        "cards",
+        "how many",
+        "number of cards",
+        "total cards",
+        "deck"
+      ],
+      "rule": "UNO Express features a smaller 45-card deck designed for faster rounds and quick games on the go.",
+      "official_quote": "UNO Express plays like classic UNO but with a smaller 45-card deck for faster gameplay."
+    },
+    {
+      "id": "express_stacking",
+      "topic": "Stacking Rules in Express",
+      "keywords": [
+        "stack",
+        "stacking",
+        "draw 1",
+        "chain",
+        "combo"
+      ],
+      "rule": "In official UNO Express rules, stacking is not allowed. When an Action card is played, the next player must draw or lose their turn immediately.",
+      "official_quote": "Standard action card rules apply without stacking."
+    },
+    {
+      "id": "express_action_cards",
+      "topic": "Action Cards in Express",
+      "keywords": [
+        "express action",
+        "draw 1",
+        "skip",
+        "reverse",
+        "wild"
+      ],
+      "rule": "Action cards in UNO Express include Draw 1, Skip, Reverse, and Wild cards.",
+      "official_quote": "Match cards by color or number. Action cards speed up play."
+    }
+  ]
+}

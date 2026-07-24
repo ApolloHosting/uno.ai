@@ -1,0 +1,35 @@
+{
+  "variant": "All Wild",
+  "name": "UNO All Wild",
+  "description": "Official rules for fast-paced UNO All Wild edition where every single card is a Wild card.",
+  "rules": [
+    {
+      "id": "all_wild_matching",
+      "topic": "No Color or Number Matching Needed",
+      "keywords": ["matching", "color", "number", "wild only", "play any card"],
+      "rule": "In UNO All Wild, you do NOT need to match colors or numbers because every card in the deck is a Wild card! On your turn, you can play ANY card in your hand.",
+      "official_quote": "Every single card is a Wild card. You don't need to match colors or numbers like in classic UNO."
+    },
+    {
+      "id": "all_wild_forced_swap",
+      "topic": "Wild Forced Swap",
+      "keywords": ["forced swap", "swap hand", "trade hand", "wild swap"],
+      "rule": "When playing a Wild Forced Swap card, you MUST choose an opponent and swap your entire hand of cards with their hand.",
+      "official_quote": "When played, you must choose another player and trade all the cards in your hand with them."
+    },
+    {
+      "id": "all_wild_targeted_draw",
+      "topic": "Wild Targeted Draw 2",
+      "keywords": ["targeted draw", "choose player draw", "wild target draw"],
+      "rule": "Unlike classic Draw 2 which affects the next player, Wild Targeted Draw 2 allows you to choose ANY player at the table to draw 2 cards.",
+      "official_quote": "Choose ANY player to draw 2 cards."
+    },
+    {
+      "id": "all_wild_double_skip",
+      "topic": "Wild Double Skip",
+      "keywords": ["double skip", "skip two players", "skip 2"],
+      "rule": "Wild Double Skip skips the next TWO players in line.",
+      "official_quote": "Skips the next two players in turn order."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "variant": "Classic",
+  "name": "UNO Classic",
+  "description": "Official rules for traditional Mattel UNO card game.",
+  "rules": [
+    {
+      "id": "classic_stacking",
+      "topic": "Stacking Draw Cards",
+      "keywords": ["stack", "stacking", "draw 2", "draw 4", "wild draw 4", "combo", "chain"],
+      "rule": "In official UNO Classic rules, STACKING IS NOT ALLOWED. You cannot play a Draw 2 on a Draw 2, or a Wild Draw 4 on a Draw 2. When a player plays a Draw card, the next player MUST draw the indicated number of cards and lose their turn immediately.",
+      "official_quote": "If a Draw Two card is played against you, you must draw 2 cards and lose your turn. You cannot play another Draw Two to force the next player to draw 4."
+    },
+    {
+      "id": "classic_draw_two",
+      "topic": "Draw Two Card",
+      "keywords": ["draw two", "draw 2", "+2", "action card"],
+      "rule": "When you play a Draw Two card, the next player must draw 2 cards and forfeit their turn. This card may only be played on a matching color or another Draw Two card.",
+      "official_quote": "When this card is played, the next person to play must draw 2 cards and forfeit his/her turn."
+    },
+    {
+      "id": "classic_wild_draw_four",
+      "topic": "Wild Draw Four & Challenge Rule",
+      "keywords": ["wild draw 4", "wild draw four", "+4", "challenge", "bluff", "illegal play"],
+      "rule": "You may only play a Wild Draw Four card when you DO NOT have a card in your hand that matches the current color on the discard pile. If played illegally, the next player can CHALLENGE you. If challenged and found guilty (having matching color in hand), you draw the 4 cards instead. If innocent, the challenger draws 6 cards (4 + 2 penalty).",
+      "official_quote": "You may only play this card when you do not have another card in your hand that matches the color on the discard pile. If challenged, you must show your hand."
+    },
+    {
+      "id": "classic_uno_call",
+      "topic": "Calling UNO & Penalties",
+      "keywords": ["uno call", "forget uno", "penalty", "catch", "one card left", "yell uno"],
+      "rule": "When playing your next-to-last card, you must yell 'UNO!' before it touches the discard pile. If caught by another player before the next player begins their turn, you must draw 2 penalty cards.",
+      "official_quote": "When you play your next-to-last card, you must yell 'UNO' to indicate that you have only one card left. If you fail to say 'UNO' and are caught before the next player begins their turn, you must draw 2 cards."
+    },
+    {
+      "id": "classic_reverse",
+      "topic": "Reverse Card",
+      "keywords": ["reverse", "direction", "turn order", "two players"],
+      "rule": "A Reverse card changes the direction of play (clockwise to counter-clockwise or vice-versa). In a 2-player game, a Reverse acts exactly like a Skip card.",
+      "official_quote": "Reverses direction of play. Played in a 2-player game, Reverse acts like a Skip card."
+    },
+    {
+      "id": "classic_skip",
+      "topic": "Skip Card",
+      "keywords": ["skip", "lose turn", "pass turn"],
+      "rule": "When played, the next player loses their turn and is 'skipped'.",
+      "official_quote": "The next person in line to play loses their turn and is 'skipped'."
+    },
+    {
+      "id": "classic_winning",
+      "topic": "Winning & Game End",
+      "keywords": ["winning", "win", "game end", "last card", "points"],
+      "rule": "The first player to discard all their cards wins the round. If the final card played is a Draw Two or Wild Draw Four, the next player must still draw those cards before scores are counted.",
+      "official_quote": "The first player to get rid of their cards wins the round. Points are scored by summing up all remaining opponent hand values."
+    }
+  ]
+}

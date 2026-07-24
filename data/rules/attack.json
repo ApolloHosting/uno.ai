@@ -1,0 +1,28 @@
+{
+  "variant": "Attack",
+  "name": "UNO Attack",
+  "description": "Official rules for UNO Attack / Extreme with card launcher machine.",
+  "rules": [
+    {
+      "id": "attack_launcher",
+      "topic": "Card Launcher Button & Hit 2",
+      "keywords": ["attack button", "launcher", "hit 2", "press button", "random draw"],
+      "rule": "Instead of drawing cards from a deck, when you cannot play or when an Attack / Hit 2 card is played, you must press the Launcher button. The machine randomly shoots out anywhere from 0 to multiple cards! If played against you, you press the button the specified number of times (or twice for Hit 2).",
+      "official_quote": "Pressing the Launcher button is a gamble! It may shoot out 0 cards, or a whole pile of cards."
+    },
+    {
+      "id": "attack_discard_all",
+      "topic": "Discard All Card",
+      "keywords": ["discard all", "dump color", "multiple cards"],
+      "rule": "Discard All allows you to play all cards of a matching color in your hand at once onto the discard pile on a single turn.",
+      "official_quote": "You may play all cards in your hand that match the color of the Discard All card."
+    },
+    {
+      "id": "attack_trade_hands",
+      "topic": "Trade Hands Card",
+      "keywords": ["trade hands", "swap hand", "attack swap"],
+      "rule": "Trade Hands lets you pick any player to swap your entire hand with.",
+      "official_quote": "Trade your hand with any player of your choice."
+    }
+  ]
+}

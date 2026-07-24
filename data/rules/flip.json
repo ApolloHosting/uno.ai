@@ -1,0 +1,42 @@
+{
+  "variant": "Flip",
+  "name": "UNO Flip!",
+  "description": "Official rules for double-sided UNO Flip! with Light Side and Dark Side.",
+  "rules": [
+    {
+      "id": "flip_mechanic",
+      "topic": "Flip Card & Dark Side Mechanic",
+      "keywords": ["flip", "flip card", "dark side", "light side", "flip deck", "switch side"],
+      "rule": "When a FLIP card is played, everything is flipped: the draw pile, the discard pile, and every player's hand are flipped over from the Light Side to the Dark Side (or vice-versa). Play continues on the new side until another FLIP card is played.",
+      "official_quote": "When you play a FLIP card, everything flips from the Light Side to the Dark Side or vice versa. Everyone must flip their cards over to play with the new set of numbers and actions."
+    },
+    {
+      "id": "flip_dark_draw_five",
+      "topic": "Dark Side Draw 5",
+      "keywords": ["draw 5", "draw five", "+5", "dark side draw", "heavy penalty"],
+      "rule": "On the Dark Side, the Draw 5 card forces the next player to draw 5 cards from the Dark Side draw deck and forfeit their turn.",
+      "official_quote": "When you play a Draw 5 card, the next player must draw 5 cards and lose their turn."
+    },
+    {
+      "id": "flip_dark_skip_everyone",
+      "topic": "Dark Side Skip Everyone",
+      "keywords": ["skip everyone", "dark skip", "extra turn", "skip all"],
+      "rule": "On the Dark Side, playing Skip Everyone skips ALL other players and immediately gives the player who played it another turn.",
+      "official_quote": "When played, this card skips ALL players and gives the player who played it another turn immediately."
+    },
+    {
+      "id": "flip_dark_wild_draw_color",
+      "topic": "Dark Side Wild Draw Color",
+      "keywords": ["wild draw color", "draw until color", "dark wild", "unlimited draw"],
+      "rule": "On the Dark Side, the Wild Draw Color card forces the next player to keep drawing cards until they draw a card of the color chosen by the player who played the Wild card, PLUS they forfeit their turn.",
+      "official_quote": "The next player must draw until they get a card of the color you choose, no matter how many cards that takes, and lose their turn."
+    },
+    {
+      "id": "flip_stacking",
+      "topic": "Stacking in UNO Flip",
+      "keywords": ["stacking", "stack", "+5 on +5", "combo"],
+      "rule": "In official UNO Flip rules, stacking is not allowed unless house rules are agreed upon. Draw 1, Draw 5, and Wild Draw Color force the next player to draw cards immediately.",
+      "official_quote": "Standard UNO Flip rules do not allow stacking action draw cards."
+    }
+  ]
+}

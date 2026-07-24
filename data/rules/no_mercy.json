@@ -1,0 +1,42 @@
+{
+  "variant": "No Mercy",
+  "name": "UNO Show 'Em No Mercy",
+  "description": "Official rules for brutal UNO Show 'Em No Mercy edition with Stacking, Swapping, and Mercy Elimination.",
+  "rules": [
+    {
+      "id": "no_mercy_stacking",
+      "topic": "Stacking Draw Cards (Official Rule)",
+      "keywords": ["stack", "stacking", "+2", "+4", "+6", "+10", "draw 6", "draw 10", "chain", "pass penalty"],
+      "rule": "IN UNO NO MERCY, STACKING IS OFFICIAL AND MANDATORY! If a Draw card (+2, +4, +6, +10) is played against you, you can play an EQUAL OR HIGHER value Draw card to stack the penalty and pass the cumulative total to the next player. For example, a +4 can be played on a +2 (total +6), or a +6 on a +6 (total +12).",
+      "official_quote": "Stacking is allowed and encouraged! You can stack any Draw card (+2, +4, +6, +10) on another Draw card as long as it is equal or higher in value."
+    },
+    {
+      "id": "no_mercy_mercy_rule",
+      "topic": "Mercy Rule Knockout (25 Cards)",
+      "keywords": ["mercy rule", "25 cards", "knockout", "eliminated", "too many cards", "busted"],
+      "rule": "If any player accumulates 25 or more cards in their hand at ANY point, they are instantly ELIMINATED from the game! Their hand is discarded.",
+      "official_quote": "Mercy Rule: If a player ever has 25 or more cards in their hand, they are knocked out of the game immediately!"
+    },
+    {
+      "id": "no_mercy_seven_zero",
+      "topic": "7-Swap and 0-Pass Action Rules",
+      "keywords": ["7 swap", "0 pass", "seven", "zero", "trade hand", "pass hand"],
+      "rule": "When a 7 is played, that player MUST swap their entire hand with another player of their choice. When a 0 is played, ALL players must pass their entire hand to the next player in the current direction of play.",
+      "official_quote": "Playing a 7 forces you to swap hands with any player. Playing a 0 forces ALL players to pass their hands to the next player."
+    },
+    {
+      "id": "no_mercy_draw_ten",
+      "topic": "Wild Draw 10 Card",
+      "keywords": ["draw 10", "+10", "wild draw 10", "brutal draw"],
+      "rule": "The Wild Draw 10 card forces the next player to draw 10 cards and lose their turn, unless they can stack another Wild Draw 10 on top of it!",
+      "official_quote": "Forces the next player to draw 10 cards and lose their turn unless stacked."
+    },
+    {
+      "id": "no_mercy_roulette",
+      "topic": "Wild Color Roulette Card",
+      "keywords": ["color roulette", "roulette", "choose color draw"],
+      "rule": "The Wild Color Roulette card makes the next player choose a color, then draw cards from the deck until they draw a card matching that chosen color.",
+      "official_quote": "The victim must pick a color, then draw until they get that color card, plus lose their turn."
+    }
+  ]
+}

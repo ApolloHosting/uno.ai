@@ -1,0 +1,22 @@
+{
+  "name": "uno.ai — Official AI Referee",
+  "short_name": "uno.ai",
+  "description": "Instant mobile AI referee for all UNO card game variants.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf9f3",
+  "theme_color": "#ac0916",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

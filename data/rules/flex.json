@@ -1,0 +1,28 @@
+{
+  "variant": "Flex",
+  "name": "UNO Flex",
+  "description": "Official rules for UNO Flex with Flex Power Cards and dual-action cards.",
+  "rules": [
+    {
+      "id": "flex_power_card",
+      "topic": "Power Card (Green vs Red Status)",
+      "keywords": ["power card", "green side", "red side", "flex status", "flip power"],
+      "rule": "Every player starts with a Power Card set to Green (active). If your Power Card is Green, you may choose to use a card's special FLEX action (such as flexing a red card into green). Using a Flex action turns your Power Card to Red (inactive). You regain Green status when a Power card flip occurs.",
+      "official_quote": "A Green Power Card lets you use the Flex option on a card. Using it flips your Power Card to Red."
+    },
+    {
+      "id": "flex_all_swap",
+      "topic": "Flex All Swap Card",
+      "keywords": ["flex all swap", "swap cards", "flex swap"],
+      "rule": "Regular action swaps hands with one chosen player; Flex action forces ALL players to swap hands to the left or right.",
+      "official_quote": "Flex All Swap forces every player to pass their hand to the player on their left."
+    },
+    {
+      "id": "flex_stacking",
+      "topic": "Flex Stacking Rules",
+      "keywords": ["flex stack", "draw 2 flex"],
+      "rule": "Flex Draw cards cannot be stacked in standard UNO Flex rules unless mutually agreed upon.",
+      "official_quote": "Standard UNO Flex rules do not allow stacking Flex Draw cards."
+    }
+  ]
+}

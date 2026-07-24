@@ -1,0 +1,30 @@
+{
+  "name": "uno-ai-referee",
+  "version": "1.0.0",
+  "description": "Instant mobile AI referee for all UNO card game variants",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node server/testPipeline.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "node-fetch": "^2.7.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "keywords": [
+    "uno",
+    "ai",
+    "referee",
+    "nemotron",
+    "openrouter",
+    "tavily",
+    "rag"
+  ],
+  "author": "uno.ai team",
+  "license": "MIT"
+}
