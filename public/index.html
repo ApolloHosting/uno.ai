@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C1210">
 <meta name="description" content="Track your collection of all 25 UNO versions, read every rulebook, ask the rules chatbot, and scan cards with your camera.">
-<title>uno.ai — UNO Collector</title>
+<title>unodex — UNO Collector</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,9 @@
 <body>
 <div class="app">
   <header class="masthead">
-    <div class="wordmark">UNO</div>
-    <div class="masthead-sub"><strong>uno.ai — Collector</strong><br>25 versions. One shelf.</div>
+    <div class="fan" aria-hidden="true"><i style="--c:#DA291C;--r:-14deg"></i><i style="--c:#0072BC;--r:-5deg"></i><i style="--c:#009444;--r:5deg"></i><i style="--c:#FFD500;--r:14deg"></i></div>
+    <div class="wordmark">unodex</div>
+    <div class="masthead-sub">25 versions. One shelf.</div>
   </header>
 
   <!-- ============ COLLECTION ============ -->
@@ -39,12 +40,12 @@
       </div>
     </div>
 
-    <div class="stats-row">
+    <div class="stats-row" hidden>
       <div class="stat"><b id="stat-owned">0</b><span>Owned</span></div>
       <div class="stat"><b id="stat-wishlist">0</b><span>Wishlist</span></div>
       <div class="stat"><b id="stat-pct">0%</b><span>Complete</span></div>
     </div>
-    <p class="tag-line" id="tag-line"></p>
+    <p class="tag-line" id="tag-line" hidden></p>
 
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>

@@ -1,4 +1,4 @@
-/* uno.ai collector — vanilla frontend */
+/* unodex collector — vanilla frontend */
 (function () {
   'use strict';
 
@@ -11,7 +11,6 @@
   var state = {}; // { id: { owned: bool, wishlist: bool, note: string } }
   var filter = 'all';
   var query = '';
-  var openNotes = {};
   var lastChatQuestion = null;
   var scanStream = null;
   var scanDataUrl = null;
@@ -71,13 +70,6 @@
     var circ = 2 * Math.PI * 40;
     ring.style.strokeDasharray = circ.toFixed(1);
     ring.style.strokeDashoffset = (circ * (1 - c.owned / Math.max(c.total, 1))).toFixed(1);
-    $('#stat-owned').textContent = c.owned;
-    $('#stat-wishlist').textContent = c.wish;
-    $('#stat-pct').textContent = pct + '%';
-    var cards = VERSIONS.filter(function (v) { return v.tags.indexOf('cards') !== -1; }).length;
-    var elec = VERSIONS.filter(function (v) { return v.tags.indexOf('electronic') !== -1; }).length;
-    var board = VERSIONS.filter(function (v) { return v.tags.indexOf('board') !== -1; }).length;
-    $('#tag-line').textContent = cards + ' card decks · ' + elec + ' electronic · ' + board + ' board games';
   }
 
   function filteredVersions() {
@@ -94,6 +86,12 @@
     });
   }
 
+  // Short name for the card face: "UNO Flip!" -> "Flip!", "DOS" stays "DOS".
+  function shortName(v) {
+    var n = String(v.name || '').replace(/^UNO\s+/i, '').trim();
+    return n === '' ? 'UNO' : n;
+  }
+
   function renderShelf() {
     var list = filteredVersions();
     var shelf = $('#shelf');
@@ -101,30 +99,21 @@
     shelf.innerHTML = list.map(function (v) {
       var e = entry(v.id);
       var col = colourFor(v);
+      var isYellow = col.toLowerCase() === '#ffd500';
+      // Text on the white oval uses the version colour; yellow is too
+      // light on white, so it gets a deep gold instead.
+      var ovalInk = isYellow ? '#8a6d00' : col;
+      var footInk = isYellow ? '#161616' : '#ffffff';
+      var star = '<button class="card-star' + (e.wishlist ? ' on' : '') + '" data-toggle-wish="' + v.id + '" aria-label="Toggle wishlist for ' + esc(v.name) + '">' +
+        '<svg viewBox="0 0 24 24" fill="' + (e.wishlist ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>';
+      var info = '<button class="card-info" data-open-guide="' + v.id + '" aria-label="Open guide for ' + esc(v.name) + '">i</button>';
       var card = e.owned
-        ? '<button class="uno-card" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as not owned">' +
-            '<div class="band" style="background:' + col + '"></div>' +
-            '<div class="face"><span class="owned-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
-            '<span class="v-name">' + esc(v.name) + '</span><span class="v-year">' + v.year + '</span></div></button>'
+        ? '<button class="uno-card" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as not owned" style="background:' + col + '">' +
+            '<span class="oval"><span class="oval-text" style="color:' + ovalInk + '">' + esc(shortName(v)) + '</span></span>' +
+            '<span class="v-foot" style="color:' + footInk + '">' + v.year + ' · ' + esc(v.players) + ' players</span></button>'
         : '<button class="uno-card missing" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as owned">' +
-            '<div class="back"><span class="oval">UNO</span><span class="tap-hint">tap to flip to owned</span></div></button>';
-      return '<li class="shelf-item">' + card +
-        '<div class="shelf-info">' +
-          '<div class="shelf-name">' + esc(v.name) + '</div>' +
-          '<div class="shelf-meta">' + v.year + ' · ' + esc(v.players) + ' players · ' + esc(v.age) + ' · ' + esc(v.cards) + '</div>' +
-          '<div class="shelf-diff">' + esc(v.difference) + '</div>' +
-          '<div class="shelf-actions">' +
-            '<button class="icon-btn' + (e.wishlist ? ' on' : '') + '" data-toggle-wish="' + v.id + '" aria-label="Toggle wishlist for ' + esc(v.name) + '">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
-              (e.wishlist ? 'Wanted' : 'Want it') + '</button>' +
-            '<button class="icon-btn" data-toggle-note="' + v.id + '" aria-label="Add a note for ' + esc(v.name) + '">Note</button>' +
-            '<button class="icon-btn" data-open-guide="' + v.id + '">Guide</button>' +
-          '</div>' +
-          '<div class="note-wrap" data-note-wrap="' + v.id + '"' + (openNotes[v.id] || e.note ? '' : ' hidden') + '>' +
-            '<textarea data-note="' + v.id + '" placeholder="A note about this version — where you got it, condition, price…" aria-label="Note for ' + esc(v.name) + '">' + esc(e.note || '') + '</textarea>' +
-            '<div class="note-saved" data-note-saved="' + v.id + '"></div>' +
-          '</div>' +
-        '</div></li>';
+            '<span class="oval red">UNO</span><span class="tap-hint">tap to flip to owned</span></button>';
+      return '<li class="shelf-item">' + card + star + info + '</li>';
     }).join('');
     renderProgress();
   }
@@ -134,7 +123,6 @@
   $('#shelf').addEventListener('click', function (ev) {
     var ownedBtn = ev.target.closest('[data-toggle-owned]');
     var wishBtn = ev.target.closest('[data-toggle-wish]');
-    var noteBtn = ev.target.closest('[data-toggle-note]');
     var guideBtn = ev.target.closest('[data-open-guide]');
     if (ownedBtn) {
       var now = Date.now();
@@ -150,18 +138,12 @@
       w.wishlist = !w.wishlist;
       saveState();
       renderShelf();
-    } else if (noteBtn) {
-      var id = noteBtn.dataset.toggleNote;
-      openNotes[id] = !openNotes[id];
-      renderShelf();
-      var ta = document.querySelector('[data-note="' + id + '"]');
-      if (ta && openNotes[id]) ta.focus();
     } else if (guideBtn) {
       openGuide(guideBtn.dataset.openGuide);
     }
   });
 
-  $('#shelf').addEventListener('input', function (ev) {
+  document.addEventListener('input', function (ev) {
     var ta = ev.target.closest('[data-note]');
     if (!ta) return;
     var e = entry(ta.dataset.note);
@@ -231,6 +213,11 @@
         '<button class="icon-btn' + (e.owned ? ' primary' : '') + '" id="detail-owned">' + (e.owned ? 'Owned — tap to unmark' : 'Mark as owned') + '</button>' +
         '<button class="icon-btn' + (e.wishlist ? ' on' : '') + '" id="detail-wish">' + (e.wishlist ? 'On wishlist' : 'Add to wishlist') + '</button>' +
         '<button class="icon-btn" id="detail-chat">Ask the rules chat</button>' +
+      '</div>' +
+      '<h3>Your note</h3>' +
+      '<div class="note-wrap">' +
+        '<textarea data-note="' + v.id + '" placeholder="Where you got it, condition, price…" aria-label="Note for ' + esc(v.name) + '">' + esc(e.note || '') + '</textarea>' +
+        '<div class="note-saved" data-note-saved="' + v.id + '"></div>' +
       '</div>';
     $('#detail-owned').addEventListener('click', function () {
       e.owned = !e.owned; saveState(); renderShelf(); renderGuideList(); openGuide(id);
@@ -495,4 +482,11 @@
     .catch(function (err) {
       $('#shelf').innerHTML = '<li class="empty-state">The version list could not be loaded. Check your connection and reload.</li>';
     });
+
+  /* ---------------- PWA ---------------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () { /* offline support unavailable */ });
+    });
+  }
 })();
