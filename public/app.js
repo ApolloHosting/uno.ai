@@ -59,15 +59,11 @@
 
   function renderProgress() {
     var c = counts();
-    var pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
-    $('#ring-count').textContent = c.owned + '/' + c.total;
-    $('#progress-line').textContent = c.owned + ' of ' + c.total + ' collected';
-    $('#progress-sub').textContent =
-      c.owned === 0 ? 'Your shelf is waiting for its first card.' :
-      c.owned === c.total ? 'The full shelf. Every version, collected.' :
-      (c.total - c.owned) + ' to go. ' + (c.wish ? c.wish + ' on your wishlist.' : 'Star the ones you want next.');
+    $('#ring-count').textContent = String(c.owned);
+    $('#progress-line').textContent = c.owned + ' of ' + c.total;
+    $('#progress-sub').textContent = 'collected';
     var ring = $('#ring-fg');
-    var circ = 2 * Math.PI * 40;
+    var circ = 2 * Math.PI * 18;
     ring.style.strokeDasharray = circ.toFixed(1);
     ring.style.strokeDashoffset = (circ * (1 - c.owned / Math.max(c.total, 1))).toFixed(1);
   }
@@ -100,20 +96,23 @@
       var e = entry(v.id);
       var col = colourFor(v);
       var isYellow = col.toLowerCase() === '#ffd500';
-      // Text on the white oval uses the version colour; yellow is too
-      // light on white, so it gets a deep gold instead.
-      var ovalInk = isYellow ? '#8a6d00' : col;
       var footInk = isYellow ? '#161616' : '#ffffff';
       var star = '<button class="card-star' + (e.wishlist ? ' on' : '') + '" data-toggle-wish="' + v.id + '" aria-label="Toggle wishlist for ' + esc(v.name) + '">' +
         '<svg viewBox="0 0 24 24" fill="' + (e.wishlist ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>';
-      var info = '<button class="card-info" data-open-guide="' + v.id + '" aria-label="Open guide for ' + esc(v.name) + '">i</button>';
+      // Stitch card: top "UNO" label, white oval with the name in black,
+      // footer "year · 2-10P" in mono. Face-down backs show UNOWNED + the
+      // red UNO oval, and the name in the footer so you can tell it apart.
+      var players = String(v.players || '').replace(/–/g, '-') + 'P';
       var card = e.owned
-        ? '<button class="uno-card" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as not owned" style="background:' + col + '">' +
-            '<span class="oval"><span class="oval-text" style="color:' + ovalInk + '">' + esc(shortName(v)) + '</span></span>' +
-            '<span class="v-foot" style="color:' + footInk + '">' + v.year + ' · ' + esc(v.players) + ' players</span></button>'
+        ? '<button class="uno-card" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as not owned" style="background:' + col + ';color:' + footInk + '">' +
+            '<span class="card-top"><span class="brand">UNO</span></span>' +
+            '<span class="oval"><span class="oval-text">' + esc(shortName(v)) + '</span></span>' +
+            '<span class="v-foot"><span>' + v.year + '</span><span>' + esc(players) + '</span></span></button>'
         : '<button class="uno-card missing" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as owned">' +
-            '<span class="oval red">UNO</span><span class="tap-hint">tap to flip to owned</span></button>';
-      return '<li class="shelf-item">' + card + star + info + '</li>';
+            '<span class="card-top"><span class="brand">UNOWNED</span></span>' +
+            '<span class="oval"><span class="oval-text">UNO</span></span>' +
+            '<span class="v-foot"><span class="v-name">' + esc(shortName(v)) + '</span><span class="v-year">' + v.year + '</span></span></button>';
+      return '<li class="shelf-item">' + card + star + '</li>';
     }).join('');
     renderProgress();
   }
@@ -123,7 +122,6 @@
   $('#shelf').addEventListener('click', function (ev) {
     var ownedBtn = ev.target.closest('[data-toggle-owned]');
     var wishBtn = ev.target.closest('[data-toggle-wish]');
-    var guideBtn = ev.target.closest('[data-open-guide]');
     if (ownedBtn) {
       var now = Date.now();
       if (now - lastToggleAt < 250) return;
@@ -138,8 +136,6 @@
       w.wishlist = !w.wishlist;
       saveState();
       renderShelf();
-    } else if (guideBtn) {
-      openGuide(guideBtn.dataset.openGuide);
     }
   });
 
@@ -194,25 +190,29 @@
     $('#guide-list-view').hidden = true;
     var detail = $('#guide-detail-view');
     detail.hidden = false;
+    var edition = String(VERSIONS.indexOf(v) + 1).padStart(2, '0');
     $('#guide-detail').innerHTML =
-      '<div class="detail-band" style="background:' + colourFor(v) + '"></div>' +
-      '<h2>' + esc(v.name) + '</h2>' +
+      '<div class="detail-hero" style="background:' + colourFor(v) + ';color:' + (colourFor(v).toLowerCase() === '#ffd500' ? '#111' : '#fff') + '">' +
+        '<div class="hero-oval">' + esc(shortName(v)) + '</div>' +
+        '<div class="hero-edition">Edition #' + edition + ' of ' + VERSIONS.length + '</div>' +
+        '<h2>' + esc(v.name) + '</h2>' +
+      '</div>' +
       '<div class="facts">' +
         '<div class="fact"><b>' + v.year + '</b><span>Released</span></div>' +
         '<div class="fact"><b>' + esc(v.players) + '</b><span>Players</span></div>' +
         '<div class="fact"><b>' + esc(v.age) + '</b><span>Age</span></div>' +
         '<div class="fact"><b>' + esc(v.cards) + '</b><span>Contents</span></div>' +
       '</div>' +
-      '<h3>What makes it different</h3><p>' + esc(v.difference) + '</p>' +
-      '<h3>Rulebook</h3><p>' + esc(v.rulebook) + '</p>' +
+      '<div class="detail-actions">' +
+        '<button class="icon-btn' + (e.owned ? ' green' : '') + '" id="detail-owned">' + (e.owned ? 'Owned — tap to unmark' : 'Mark as owned') + '</button>' +
+        '<button class="icon-btn' + (e.wishlist ? ' yellow' : '') + '" id="detail-wish">' + (e.wishlist ? 'On wishlist' : 'Add to wishlist') + '</button>' +
+        '<button class="icon-btn" id="detail-chat">Ask the rules chat</button>' +
+      '</div>' +
+      '<div class="detail-card"><h3>What makes it different</h3><p>' + esc(v.difference) + '</p></div>' +
+      '<div class="detail-card"><h3>Rulebook</h3><p>' + esc(v.rulebook) + '</p></div>' +
       (v.notes ? '<div class="note-box"><b>Edition note.</b> ' + esc(v.notes) + '</div>' : '') +
       '<h3>Sources</h3><div class="sources">' +
         v.sources.map(function (s) { return '<a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s) + '</a>'; }).join('') +
-      '</div>' +
-      '<div class="detail-actions">' +
-        '<button class="icon-btn' + (e.owned ? ' primary' : '') + '" id="detail-owned">' + (e.owned ? 'Owned — tap to unmark' : 'Mark as owned') + '</button>' +
-        '<button class="icon-btn' + (e.wishlist ? ' on' : '') + '" id="detail-wish">' + (e.wishlist ? 'On wishlist' : 'Add to wishlist') + '</button>' +
-        '<button class="icon-btn" id="detail-chat">Ask the rules chat</button>' +
       '</div>' +
       '<h3>Your note</h3>' +
       '<div class="note-wrap">' +
@@ -236,19 +236,58 @@
   });
 
   /* ---------------- chat ---------------- */
+  // The version the rules chat answers about. Kept in sync with the last
+  // guide page opened, and with the picker chips.
+  var chatVersionId = null;
+
   function syncChatPicker() {
-    var sel = $('#chat-version');
-    var current = sel.value || lastViewed();
-    sel.innerHTML = VERSIONS.map(function (v) {
-      return '<option value="' + v.id + '"' + (v.id === current ? ' selected' : '') + '>' + esc(v.name) + '</option>';
+    if (!chatVersionId) chatVersionId = lastViewed();
+    var wrap = $('#version-chips');
+    if (!wrap) return;
+    wrap.innerHTML = VERSIONS.map(function (v) {
+      var active = v.id === chatVersionId;
+      var col = colourFor(v);
+      var style = active
+        ? ' style="background:' + col + ';color:' + (col.toLowerCase() === '#ffd500' ? '#111' : '#fff') + '"'
+        : '';
+      return '<button class="version-chip' + (active ? ' active' : '') + '"' + style + ' data-chat-version="' + v.id + '">' + esc(shortName(v)) + '</button>';
     }).join('');
   }
-  $('#chat-version').addEventListener('change', function (ev) { setLastViewed(ev.target.value); });
+  $('#version-chips').addEventListener('click', function (ev) {
+    var chip = ev.target.closest('[data-chat-version]');
+    if (!chip) return;
+    chatVersionId = chip.dataset.chatVersion;
+    setLastViewed(chatVersionId);
+    syncChatPicker();
+  });
 
-  function addMsg(text, kind) {
+  // Quick prompts: tap one and it asks straight away.
+  var QUICK_PROMPTS = [
+    'Can you stack Draw Twos?',
+    'What if I can\'t play a card?',
+    'How do you win?',
+  ];
+  $('#quick-prompts').innerHTML = QUICK_PROMPTS.map(function (q) {
+    return '<button class="chip" data-quick="' + esc(q) + '">' + esc(q) + '</button>';
+  }).join('');
+  $('#quick-prompts').addEventListener('click', function (ev) {
+    var chip = ev.target.closest('[data-quick]');
+    if (!chip) return;
+    var input = $('#chat-input');
+    input.value = chip.dataset.quick;
+    $('#chat-form').requestSubmit ? $('#chat-form').requestSubmit() : $('#chat-form').dispatchEvent(new Event('submit', { cancelable: true }));
+  });
+
+  function addMsg(text, kind, label) {
     var div = document.createElement('div');
     div.className = 'msg ' + kind;
-    div.textContent = text;
+    if (label) {
+      var lab = document.createElement('span');
+      lab.className = 'rule-label';
+      lab.textContent = label;
+      div.appendChild(lab);
+    }
+    div.appendChild(document.createTextNode(text));
     $('#messages').appendChild(div);
     div.scrollIntoView({ block: 'nearest' });
     return div;
@@ -276,7 +315,9 @@
       var data = await resp.json().catch(function () { return {}; });
       typing.remove();
       if (!resp.ok) throw new Error(data.error || 'The chat did not answer.');
-      addMsg(data.answer || 'No answer came back.', 'ai');
+      var v = byId[versionId];
+      var label = v ? ('UNO ' + shortName(v).toUpperCase() + ' • RULEBOOK') : null;
+      addMsg(data.answer || 'No answer came back.', 'ai', label);
     } catch (err) {
       typing.remove();
       var box = addMsg(err.message + ' ', 'err');
@@ -299,7 +340,7 @@
     var q = input.value.trim();
     if (!q) return;
     input.value = '';
-    askChat(q, $('#chat-version').value);
+    askChat(q, chatVersionId || lastViewed());
   });
 
   /* ---------------- scan ---------------- */
@@ -312,6 +353,7 @@
     video.hidden = true;
     video.srcObject = null;
     $('#frame-guide').hidden = true;
+    $('#scan-capture').hidden = true;
     $('#scan-capture').disabled = true;
   }
 
@@ -341,6 +383,7 @@
       $('#scan-preview').hidden = true;
       video.hidden = false;
       $('#frame-guide').hidden = false;
+      $('#scan-capture').hidden = false;
       $('#scan-capture').disabled = false;
       $('#scan-result').innerHTML = '';
       $('#scan-status').innerHTML = '';
@@ -443,29 +486,38 @@
       box.innerHTML = '<div class="scan-error">' + esc(data.message || 'No UNO card is clearly visible in that photo. Hold the card flat, in good light, and fill the frame with it.') + '</div>';
       return;
     }
-    var col = data.colour === 'red' ? '#DA291C'
-      : data.colour === 'blue' ? '#0072BC'
-      : data.colour === 'green' ? '#009444'
-      : data.colour === 'yellow' ? '#FFD500' : '#161616';
     var chips = (data.versions || []).map(function (id) {
       var v = byId[id];
       if (!v) return '';
       return '<button class="v-chip" data-scan-guide="' + id + '">' + esc(v.name) + '</button>';
     }).join('');
+    var firstId = (data.versions && data.versions[0]) || null;
     box.innerHTML =
-      '<div class="result-card"><div class="band" style="background:' + col + '"></div><div class="result-body">' +
+      '<div class="result-card">' +
+      '<span class="result-label">Identified card</span>' +
       (data.certain ? '' : '<div class="uncertain">Looks like… ' + esc(data.message || 'This is my best read of the photo, but it is not certain — check the card yourself before trusting it.') + '</div>') +
       '<h3>' + esc(data.cardName) + '</h3>' +
       (data.rule ? '<p class="rule">' + esc(data.rule) + '</p>' : '') +
       (chips
         ? '<div class="versions-title">Included in these versions</div><div class="version-chips">' + chips + '</div>'
         : '<p class="rule">This card does not appear in the 25 versions’ rulebooks as written.</p>') +
-      '</div></div>';
+      '<div class="result-links">' +
+        (firstId ? '<button class="icon-btn primary" data-scan-guide="' + firstId + '">Open guide</button>' : '') +
+        (firstId ? '<button class="icon-btn" data-scan-chat="' + firstId + '">Ask rules chat</button>' : '') +
+      '</div>' +
+      '</div>';
   }
 
   $('#scan-result').addEventListener('click', function (ev) {
     var chip = ev.target.closest('[data-scan-guide]');
-    if (chip) openGuide(chip.dataset.scanGuide);
+    if (chip) { openGuide(chip.dataset.scanGuide); return; }
+    var chat = ev.target.closest('[data-scan-chat]');
+    if (chat) {
+      chatVersionId = chat.dataset.scanChat;
+      setLastViewed(chatVersionId);
+      syncChatPicker();
+      showTab('chat');
+    }
   });
 
   /* ---------------- boot ---------------- */

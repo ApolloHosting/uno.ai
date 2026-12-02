@@ -10,36 +10,33 @@
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="app">
   <header class="masthead">
-    <div class="fan" aria-hidden="true"><i style="--c:#DA291C;--r:-14deg"></i><i style="--c:#0072BC;--r:-5deg"></i><i style="--c:#009444;--r:5deg"></i><i style="--c:#FFD500;--r:14deg"></i></div>
-    <div class="wordmark">unodex</div>
-    <div class="masthead-sub">25 versions. One shelf.</div>
+    <div class="masthead-left">
+      <span class="wordmark">unodex</span>
+      <span class="masthead-sub">Your shelf</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="ring" role="img" aria-label="Collection progress">
+        <svg viewBox="0 0 44 44">
+          <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="22" cy="22" r="18"></circle>
+        </svg>
+        <div class="ring-label"><b id="ring-count">0</b></div>
+      </div>
+      <div class="progress-text">
+        <b id="progress-line">0 of 25</b>
+        <p id="progress-sub">collected</p>
+      </div>
+    </div>
   </header>
 
   <!-- ============ COLLECTION ============ -->
   <section class="panel active" id="panel-collection" aria-label="Collection">
-    <h2>Your shelf</h2>
-    <p class="lede">Tap a card to flip it to owned. Star the ones you want next.</p>
-
-    <div class="progress-wrap">
-      <div class="ring" role="img" aria-label="Collection progress">
-        <svg viewBox="0 0 96 96">
-          <circle class="ring-bg" cx="48" cy="48" r="40"></circle>
-          <circle class="ring-fg" id="ring-fg" cx="48" cy="48" r="40"></circle>
-        </svg>
-        <div class="ring-label"><b id="ring-count">0/25</b><span>owned</span></div>
-      </div>
-      <div class="progress-text">
-        <b id="progress-line">0 of 25 collected</b>
-        <p id="progress-sub">Your shelf is waiting for its first card.</p>
-      </div>
-    </div>
-
     <div class="stats-row" hidden>
       <div class="stat"><b id="stat-owned">0</b><span>Owned</span></div>
       <div class="stat"><b id="stat-wishlist">0</b><span>Wishlist</span></div>
@@ -56,7 +53,7 @@
       <button class="chip active" data-filter="all">All</button>
       <button class="chip" data-filter="owned">Owned</button>
       <button class="chip" data-filter="missing">Missing</button>
-      <button class="chip" data-filter="wishlist">Wishlist</button>
+      <button class="chip" data-filter="wishlist"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>Wishlist</button>
     </div>
 
     <ul class="shelf" id="shelf"></ul>
@@ -84,11 +81,12 @@
     <h2>Rules chat</h2>
     <p class="lede">Ask about a version and get an answer from its rulebook.</p>
     <div class="chat-pick">
-      <label for="chat-version">Asking about</label>
-      <select id="chat-version"></select>
+      <label>Asking about</label>
+      <div class="version-chips" id="version-chips" role="group" aria-label="Version"></div>
     </div>
     <p class="chat-note">Answers come from the rulebook for this version.</p>
     <div class="messages" id="messages"></div>
+    <div class="quick-prompts" id="quick-prompts"></div>
     <form class="chat-form" id="chat-form">
       <textarea id="chat-input" rows="1" placeholder="e.g. Can you stack Draw Twos in UNO Flip?" aria-label="Your question"></textarea>
       <button class="send-btn" type="submit" id="chat-send" aria-label="Send">
@@ -110,16 +108,16 @@
       <video id="scan-video" playsinline muted hidden></video>
       <div class="frame-guide" id="frame-guide" hidden><i></i><i></i><i></i><i></i></div>
       <img id="scan-preview" alt="Captured UNO card" hidden>
+      <button class="scan-capture-btn" id="scan-capture" disabled hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        Take photo
+      </button>
     </div>
 
     <div class="scan-actions">
       <button class="icon-btn" id="scan-start">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
         Start camera
-      </button>
-      <button class="icon-btn primary" id="scan-capture" disabled>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-        Take photo
       </button>
       <button class="icon-btn" id="scan-upload-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
