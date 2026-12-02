@@ -37,7 +37,7 @@
 
   <!-- ============ COLLECTION ============ -->
   <section class="panel active" id="panel-collection" aria-label="Collection">
-    <div class="stats-row" hidden>
+    <div class="stats-row" id="collection-stats">
       <div class="stat"><b id="stat-owned">0</b><span>Owned</span></div>
       <div class="stat"><b id="stat-wishlist">0</b><span>Wishlist</span></div>
       <div class="stat"><b id="stat-pct">0%</b><span>Complete</span></div>
@@ -65,7 +65,12 @@
     <div id="guide-list-view">
       <h2>Version guide</h2>
       <p class="lede">What makes each version different — from the official rulebooks.</p>
-      <ul class="guide-list" id="guide-list"></ul>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="guide-search" placeholder="Search versions…" aria-label="Search versions in the guide" autocomplete="off">
+      </div>
+      <div id="guide-featured"></div>
+      <ul class="guide-grid" id="guide-list"></ul>
     </div>
     <div id="guide-detail-view" class="detail" hidden>
       <button class="back-btn" id="guide-back">
@@ -78,17 +83,21 @@
 
   <!-- ============ CHAT ============ -->
   <section class="panel" id="panel-chat" aria-label="Rules chat">
-    <h2>Rules chat</h2>
-    <p class="lede">Ask about a version and get an answer from its rulebook.</p>
+    <div class="chat-head">
+      <div class="chat-avatar" aria-hidden="true">?</div>
+      <div class="chat-head-text">
+        <b>Rules Referee</b>
+        <span><i class="online-dot"></i>Online · answers from the rulebook</span>
+      </div>
+    </div>
     <div class="chat-pick">
       <label>Asking about</label>
       <div class="version-chips" id="version-chips" role="group" aria-label="Version"></div>
     </div>
-    <p class="chat-note">Answers come from the rulebook for this version.</p>
     <div class="messages" id="messages"></div>
     <div class="quick-prompts" id="quick-prompts"></div>
     <form class="chat-form" id="chat-form">
-      <textarea id="chat-input" rows="1" placeholder="e.g. Can you stack Draw Twos in UNO Flip?" aria-label="Your question"></textarea>
+      <textarea id="chat-input" rows="1" placeholder="Ask a rule…" aria-label="Your question"></textarea>
       <button class="send-btn" type="submit" id="chat-send" aria-label="Send">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
       </button>
@@ -97,13 +106,12 @@
 
   <!-- ============ SCAN ============ -->
   <section class="panel" id="panel-scan" aria-label="Card scan">
-    <h2>Card scan</h2>
-    <p class="lede">Point your camera at a UNO card and find out what it does — and which of your 25 versions include it.</p>
+    <h2>Scan a card</h2>
 
     <div class="scan-frame" id="scan-frame">
       <div class="placeholder" id="scan-placeholder">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-        <span>Camera off. Start it below, or upload a photo instead.</span>
+        <span>Point your camera at a UNO card.</span>
       </div>
       <video id="scan-video" playsinline muted hidden></video>
       <div class="frame-guide" id="frame-guide" hidden><i></i><i></i><i></i><i></i></div>
@@ -115,7 +123,7 @@
     </div>
 
     <div class="scan-actions">
-      <button class="icon-btn" id="scan-start">
+      <button class="icon-btn primary" id="scan-start">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
         Start camera
       </button>
@@ -139,7 +147,14 @@
 
     <div id="scan-status"></div>
     <div class="scan-result" id="scan-result"></div>
-    <p class="privacy-note">Your photo is sent to the AI to read the card. It is not stored anywhere, and it never leaves the scan.</p>
+    <p class="privacy-note">Your photo is only read, never stored.</p>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="panel" id="panel-stats" aria-label="Stats">
+    <h2>Your stats</h2>
+    <p class="lede">How the collection is coming along.</p>
+    <div id="stats-body"></div>
   </section>
 </div>
 
@@ -153,13 +168,16 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       Guide
     </button>
+    <button class="tab-btn tab-camera" data-tab="scan" aria-label="Scan a card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+    </button>
     <button class="tab-btn" data-tab="chat">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-      Rules chat
+      AI
     </button>
-    <button class="tab-btn" data-tab="scan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-      Scan
+    <button class="tab-btn" data-tab="stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-7"/></svg>
+      Stats
     </button>
   </div>
 </nav>

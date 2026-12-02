@@ -40,6 +40,8 @@
     $$('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
     $$('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
     if (name !== 'scan') stopCamera();
+    if (name === 'stats') renderStats();
+    if (name === 'chat') showChatWelcome();
     window.scrollTo(0, 0);
   }
   $$('.tab-btn').forEach(function (b) {
@@ -59,13 +61,59 @@
 
   function renderProgress() {
     var c = counts();
+    var pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
     $('#ring-count').textContent = String(c.owned);
     $('#progress-line').textContent = c.owned + ' of ' + c.total;
     $('#progress-sub').textContent = 'collected';
+    var ownedEl = $('#stat-owned'); if (ownedEl) ownedEl.textContent = c.owned + ' / ' + c.total;
+    var wishEl = $('#stat-wishlist'); if (wishEl) wishEl.textContent = String(c.wish);
+    var pctEl = $('#stat-pct'); if (pctEl) pctEl.textContent = pct + '%';
     var ring = $('#ring-fg');
     var circ = 2 * Math.PI * 18;
     ring.style.strokeDasharray = circ.toFixed(1);
     ring.style.strokeDashoffset = (circ * (1 - c.owned / Math.max(c.total, 1))).toFixed(1);
+  }
+
+  /* ---------------- stats tab ---------------- */
+  function renderStats() {
+    var body = $('#stats-body');
+    if (!body || !VERSIONS.length) return;
+    var c = counts();
+    var pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
+    var colourRows = COLOURS.map(function (col) {
+      var vs = VERSIONS.filter(function (v) { return colourFor(v) === col; });
+      var owned = vs.filter(function (v) { var e = state[v.id]; return e && e.owned; }).length;
+      var label = col === '#DA291C' ? 'Red' : col === '#0072BC' ? 'Blue' : col === '#009444' ? 'Green' : 'Yellow';
+      return '<div class="colour-row"><span class="dot" style="background:' + col + '"></span><b>' + label + '</b><span>' + owned + ' of ' + vs.length + ' owned</span></div>';
+    }).join('');
+    var wished = VERSIONS.filter(function (v) { var e = state[v.id]; return e && e.wishlist; });
+    var wishList = wished.length
+      ? '<ul class="wish-list">' + wished.map(function (v) {
+          return '<li><button data-guide="' + v.id + '">' + esc(v.name) +
+            '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></button></li>';
+        }).join('') + '</ul>'
+      : '<p class="stats-empty">Nothing on your wishlist yet — tap the star on a card to add one.</p>';
+    body.innerHTML =
+      '<div class="stats-tiles">' +
+        '<div class="tile"><b>' + c.owned + ' / ' + c.total + '</b><span>Owned</span></div>' +
+        '<div class="tile"><b>' + c.wish + '</b><span>Wishlist</span></div>' +
+        '<div class="tile"><b>' + pct + '%</b><span>Complete</span></div>' +
+      '</div>' +
+      '<div class="stats-bar"><div class="stats-fill" style="width:' + pct + '%"></div></div>' +
+      '<h3 class="stats-section">By colour</h3>' + colourRows +
+      '<h3 class="stats-section">On your wishlist</h3>' + wishList;
+  }
+  $('#stats-body').addEventListener('click', function (ev) {
+    var row = ev.target.closest('[data-guide]');
+    if (row) openGuide(row.dataset.guide);
+  });
+
+  // Search matches the NAME only. Matching the rulebook text too is what
+  // made "fli" return Flex (its rules mention flipping) — wrong.
+  function nameMatches(v, q) {
+    if (!q) return true;
+    var hay = (v.name + ' ' + shortName(v)).toLowerCase();
+    return hay.indexOf(q.toLowerCase()) !== -1;
   }
 
   function filteredVersions() {
@@ -74,11 +122,7 @@
       if (filter === 'owned' && !(e && e.owned)) return false;
       if (filter === 'missing' && e && e.owned) return false;
       if (filter === 'wishlist' && !(e && e.wishlist)) return false;
-      if (query) {
-        var hay = (v.name + ' ' + v.difference).toLowerCase();
-        if (hay.indexOf(query.toLowerCase()) === -1) return false;
-      }
-      return true;
+      return nameMatches(v, query);
     });
   }
 
@@ -109,12 +153,13 @@
             '<span class="oval"><span class="oval-text">' + esc(shortName(v)) + '</span></span>' +
             '<span class="v-foot"><span>' + v.year + '</span><span>' + esc(players) + '</span></span></button>'
         : '<button class="uno-card missing" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as owned">' +
+            '<img class="box-img" src="/images/versions/' + v.id + '.jpg" alt="' + esc(v.name) + ' box" loading="lazy" onerror="this.style.display=\'none\'">' +
             '<span class="card-top"><span class="brand">UNOWNED</span></span>' +
-            '<span class="oval"><span class="oval-text">UNO</span></span>' +
-            '<span class="v-foot"><span class="v-name">' + esc(shortName(v)) + '</span><span class="v-year">' + v.year + '</span></span></button>';
+            '<span class="box-label"><span class="box-name">' + esc(shortName(v)) + '</span><span class="box-year">' + v.year + '</span></span></button>';
       return '<li class="shelf-item">' + card + star + '</li>';
     }).join('');
     renderProgress();
+    renderStats();
   }
 
   // Debounce the owned flip so a double-tap cannot double-fire.
@@ -162,21 +207,48 @@
   });
 
   /* ---------------- guide ---------------- */
+  var guideQuery = '';
+
+  function tagline(v) {
+    // First sentence of "what makes it different", kept short.
+    var s = String(v.difference || '').split(/(?<=[.!?])\s/)[0] || '';
+    return s.length > 70 ? s.slice(0, 67).trim() + '…' : s;
+  }
+
   function renderGuideList() {
-    $('#guide-list').innerHTML = VERSIONS.map(function (v) {
+    var list = VERSIONS.filter(function (v) { return nameMatches(v, guideQuery); });
+    // Featured hero (No Mercy), hidden while searching.
+    var feat = $('#guide-featured');
+    if (!guideQuery) {
+      var f = byId['uno-no-mercy'];
+      feat.innerHTML = f
+        ? '<button class="featured-card" data-guide="' + f.id + '">' +
+            '<img src="/images/versions/' + f.id + '.jpg" alt="' + esc(f.name) + ' box" loading="lazy">' +
+            '<span class="featured-shade"></span>' +
+            '<span class="featured-body"><span class="featured-badge">Featured</span>' +
+            '<h3>' + esc(f.name) + '</h3><p>' + esc(tagline(f)) + '</p></span></button>'
+        : '';
+    } else {
+      feat.innerHTML = '';
+    }
+    $('#guide-list').innerHTML = list.map(function (v) {
       var e = state[v.id];
       var owned = e && e.owned
         ? '<span class="owned-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' : '';
-      return '<li><button class="guide-row" data-guide="' + v.id + '">' +
-        '<span class="dot" style="background:' + colourFor(v) + '"></span>' +
-        '<span><span class="g-name">' + esc(v.name) + '</span><br><span class="g-meta">' + v.year + ' · ' + esc(v.players) + ' players</span></span>' +
-        owned +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>' +
+      return '<li><button class="guide-card" data-guide="' + v.id + '">' +
+        '<span class="g-img"><img src="/images/versions/' + v.id + '.jpg" alt="' + esc(v.name) + ' box" loading="lazy" onerror="this.style.display=\'none\'">' + owned + '</span>' +
+        '<span class="g-body"><span class="g-name">' + esc(v.name) + '</span>' +
+        '<span class="g-meta">' + v.year + ' · ' + esc(v.players) + ' players</span></span>' +
         '</button></li>';
-    }).join('');
+    }).join('') || '<li class="empty-state">Nothing matches that search.</li>';
   }
 
-  $('#guide-list').addEventListener('click', function (ev) {
+  $('#guide-search').addEventListener('input', function (ev) {
+    guideQuery = ev.target.value.trim();
+    renderGuideList();
+  });
+
+  $('#guide-list-view').addEventListener('click', function (ev) {
     var row = ev.target.closest('[data-guide]');
     if (row) openGuide(row.dataset.guide);
   });
@@ -279,6 +351,14 @@
   });
 
   function addMsg(text, kind, label) {
+    var row = document.createElement('div');
+    row.className = 'msg-row ' + kind;
+    if (kind === 'ai') {
+      var av = document.createElement('span');
+      av.className = 'msg-avatar';
+      av.textContent = '?';
+      row.appendChild(av);
+    }
     var div = document.createElement('div');
     div.className = 'msg ' + kind;
     if (label) {
@@ -288,9 +368,16 @@
       div.appendChild(lab);
     }
     div.appendChild(document.createTextNode(text));
-    $('#messages').appendChild(div);
-    div.scrollIntoView({ block: 'nearest' });
+    row.appendChild(div);
+    $('#messages').appendChild(row);
+    row.scrollIntoView({ block: 'nearest' });
     return div;
+  }
+
+  // The referee greets first, like a chatbot — so the chat is never a blank form.
+  function showChatWelcome() {
+    if ($('#messages').children.length) return;
+    addMsg('Hey! Pick a version above and ask me a rule — I answer straight from its rulebook, not from memory.', 'ai', 'RULES REFEREE');
   }
 
   function setSending(busy) {
@@ -313,13 +400,13 @@
         body: JSON.stringify({ version: versionId, question: q }),
       });
       var data = await resp.json().catch(function () { return {}; });
-      typing.remove();
+      typing.parentElement.remove();
       if (!resp.ok) throw new Error(data.error || 'The chat did not answer.');
       var v = byId[versionId];
       var label = v ? ('UNO ' + shortName(v).toUpperCase() + ' • RULEBOOK') : null;
       addMsg(data.answer || 'No answer came back.', 'ai', label);
     } catch (err) {
-      typing.remove();
+      typing.parentElement.remove();
       var box = addMsg(err.message + ' ', 'err');
       var retry = document.createElement('button');
       retry.className = 'icon-btn retry';
@@ -529,6 +616,7 @@
       VERSIONS.forEach(function (v) { byId[v.id] = v; });
       renderShelf();
       renderGuideList();
+      renderStats();
       syncChatPicker();
     })
     .catch(function (err) {
