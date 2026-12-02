@@ -1,612 +1,498 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // Enforce Light Theme Permanently
-  document.documentElement.classList.remove('dark');
-  document.documentElement.classList.add('light');
-  localStorage.setItem('theme', 'light');
+/* uno.ai collector — vanilla frontend */
+(function () {
+  'use strict';
 
-  // Global State
-  let activeVariant = 'Flip';
-  let deferredInstallPrompt = null;
-  let mediaStream = null;
-  let facingMode = 'environment';
-  let flashOn = false;
-  let lastScannedRuling = null;
+  var COLOURS = ['#DA291C', '#0072BC', '#009444', '#FFD500'];
+  var STORE_KEY = 'uno-ai-collection-v1';
+  var LAST_VIEWED_KEY = 'uno-ai-last-viewed';
 
-  // Question Presets per Game Variant
-  const QUICK_QUESTIONS = {
-    'Classic': [
-      "Can I stack a Draw 2 on a Draw 2?",
-      "What is the penalty if I forget to yell UNO?",
-      "How does the Wild Draw 4 challenge rule work?",
-      "What does Reverse do with 2 players?"
-    ],
-    'Flip': [
-      "Stacking Rules",
-      "Draw 4 Challenge",
-      "Winning Tally",
-      "7 & 0 Rule",
-      "Wild Draw 2",
-      "Can we stack a Draw 4 in Uno Flip?"
-    ],
-    'No Mercy': [
-      "Is stacking Draw cards allowed in No Mercy?",
-      "What is the 25-card Mercy Rule knockout?",
-      "What happens when a 7 or 0 is played?",
-      "How does Wild Draw 10 work?"
-    ],
-    'All Wild': [
-      "Do I need to match colors or numbers in All Wild?",
-      "How does Wild Forced Swap work?",
-      "What does Wild Targeted Draw 2 do?",
-      "What is Wild Double Skip?"
-    ],
-    'Attack': [
-      "How does the Attack Launcher button work?",
-      "What does Discard All card do?",
-      "How does Trade Hands work in Attack?"
-    ],
-    'Flex': [
-      "How does Power Card Green vs Red status work?",
-      "What is Flex All Swap?",
-      "Can I stack Flex Draw cards?"
-    ],
-    'Express': [
-      "How many cards are in the UNO Express deck?",
-      "Is stacking allowed in UNO Express?",
-      "What action cards are in Express?"
-    ]
-  };
+  var VERSIONS = [];
+  var byId = {};
+  var state = {}; // { id: { owned: bool, wishlist: bool, note: string } }
+  var filter = 'all';
+  var query = '';
+  var openNotes = {};
+  var lastChatQuestion = null;
+  var scanStream = null;
+  var scanDataUrl = null;
 
-  // View Elements
-  const homeView = document.getElementById('homeView');
-  const chatView = document.getElementById('chatView');
+  var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
 
-  // Home View Elements
-  const variantSearch = document.getElementById('variantSearch');
-  const variantCards = document.querySelectorAll('.variant-card');
-  const menuBtn = document.getElementById('menuBtn');
-  const drawer = document.getElementById('drawer');
-  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
-  const navRulesBtn = document.getElementById('navRulesBtn');
-  const navSearchBtn = document.getElementById('navSearchBtn');
-  const openScannerBannerBtn = document.getElementById('openScannerBannerBtn');
-  const floatingScanBtn = document.getElementById('floatingScanBtn');
-  const headerScanBtn = document.getElementById('headerScanBtn');
-  const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function colourFor(v) { return COLOURS[VERSIONS.indexOf(v) % COLOURS.length]; }
+  function entry(id) { return state[id] || (state[id] = { owned: false, wishlist: false, note: '' }); }
 
-  // Chat View Elements
-  const backToHomeBtn = document.getElementById('backToHomeBtn');
-  const activeVariantTitle = document.getElementById('activeVariantTitle');
-  const initialSessionVariantLabel = document.getElementById('initialSessionVariantLabel');
-  const variantSelectorDropdownBtn = document.getElementById('variantSelectorDropdownBtn');
-  const variantDropdownMenu = document.getElementById('variantDropdownMenu');
-  const dropdownItems = document.querySelectorAll('.dropdown-item');
-  const quickPillsContainer = document.getElementById('quickPillsContainer');
-  const chatMessageList = document.getElementById('chatMessageList');
-  const chatForm = document.getElementById('chatForm');
-  const chatInput = document.getElementById('chatInput');
-  const chatScannerBtn = document.getElementById('chatScannerBtn');
-  const inputScanBtn = document.getElementById('inputScanBtn');
-  const telemetryStatusText = document.getElementById('telemetryStatusText');
-  const telemetryScoreText = document.getElementById('telemetryScoreText');
+  function loadState() {
+    try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked: keep in memory */ }
+  }
+  function lastViewed() { return localStorage.getItem(LAST_VIEWED_KEY) || 'uno-classic'; }
+  function setLastViewed(id) { try { localStorage.setItem(LAST_VIEWED_KEY, id); } catch (e) {} }
 
-  // Camera Scanner Modal Elements
-  const scannerModal = document.getElementById('scannerModal');
-  const scannerVideo = document.getElementById('scannerVideo');
-  const scannerCanvas = document.getElementById('scannerCanvas');
-  const closeScannerBtn = document.getElementById('closeScannerBtn');
-  const captureCardBtn = document.getElementById('captureCardBtn');
-  const switchCameraBtn = document.getElementById('switchCameraBtn');
-  const toggleFlashBtn = document.getElementById('toggleFlashBtn');
-  const cameraErrorBox = document.getElementById('cameraErrorBox');
-  const fallbackFileInput = document.getElementById('fallbackFileInput');
-  const scannerFileInput = document.getElementById('scannerFileInput');
-  const quickCardPresetBtn = document.getElementById('quickCardPresetBtn');
-  const scannerResultDrawer = document.getElementById('scannerResultDrawer');
-  const scannedCardVariantLabel = document.getElementById('scannedCardVariantLabel');
-  const scannedCardTitle = document.getElementById('scannedCardTitle');
-  const scannedCardRuleText = document.getElementById('scannedCardRuleText');
-  const askFollowUpBtn = document.getElementById('askFollowUpBtn');
-  const rescanCardBtn = document.getElementById('rescanCardBtn');
+  /* ---------------- tabs ---------------- */
+  function showTab(name) {
+    $$('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+    $$('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    if (name !== 'scan') stopCamera();
+    window.scrollTo(0, 0);
+  }
+  $$('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.dataset.tab); });
+  });
 
-  // PWA Service Worker Registration
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').then((reg) => {
-        console.log('[PWA] Service Worker registered:', reg.scope);
-      }).catch((err) => {
-        console.warn('[PWA] Service Worker registration failed:', err);
-      });
+  /* ---------------- collection ---------------- */
+  function counts() {
+    var owned = 0, wish = 0;
+    VERSIONS.forEach(function (v) {
+      var e = state[v.id];
+      if (e && e.owned) owned++;
+      if (e && e.wishlist) wish++;
+    });
+    return { owned: owned, wish: wish, total: VERSIONS.length };
+  }
+
+  function renderProgress() {
+    var c = counts();
+    var pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
+    $('#ring-count').textContent = c.owned + '/' + c.total;
+    $('#progress-line').textContent = c.owned + ' of ' + c.total + ' collected';
+    $('#progress-sub').textContent =
+      c.owned === 0 ? 'Your shelf is waiting for its first card.' :
+      c.owned === c.total ? 'The full shelf. Every version, collected.' :
+      (c.total - c.owned) + ' to go. ' + (c.wish ? c.wish + ' on your wishlist.' : 'Star the ones you want next.');
+    var ring = $('#ring-fg');
+    var circ = 2 * Math.PI * 40;
+    ring.style.strokeDasharray = circ.toFixed(1);
+    ring.style.strokeDashoffset = (circ * (1 - c.owned / Math.max(c.total, 1))).toFixed(1);
+    $('#stat-owned').textContent = c.owned;
+    $('#stat-wishlist').textContent = c.wish;
+    $('#stat-pct').textContent = pct + '%';
+    var cards = VERSIONS.filter(function (v) { return v.tags.indexOf('cards') !== -1; }).length;
+    var elec = VERSIONS.filter(function (v) { return v.tags.indexOf('electronic') !== -1; }).length;
+    var board = VERSIONS.filter(function (v) { return v.tags.indexOf('board') !== -1; }).length;
+    $('#tag-line').textContent = cards + ' card decks · ' + elec + ' electronic · ' + board + ' board games';
+  }
+
+  function filteredVersions() {
+    return VERSIONS.filter(function (v) {
+      var e = state[v.id];
+      if (filter === 'owned' && !(e && e.owned)) return false;
+      if (filter === 'missing' && e && e.owned) return false;
+      if (filter === 'wishlist' && !(e && e.wishlist)) return false;
+      if (query) {
+        var hay = (v.name + ' ' + v.difference).toLowerCase();
+        if (hay.indexOf(query.toLowerCase()) === -1) return false;
+      }
+      return true;
     });
   }
 
-  // PWA Install Prompt Listener
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (pwaInstallBtn) {
-      pwaInstallBtn.classList.remove('hidden');
-      pwaInstallBtn.classList.add('flex');
+  function renderShelf() {
+    var list = filteredVersions();
+    var shelf = $('#shelf');
+    $('#shelf-empty').hidden = list.length !== 0;
+    shelf.innerHTML = list.map(function (v) {
+      var e = entry(v.id);
+      var col = colourFor(v);
+      var card = e.owned
+        ? '<button class="uno-card" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as not owned">' +
+            '<div class="band" style="background:' + col + '"></div>' +
+            '<div class="face"><span class="owned-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
+            '<span class="v-name">' + esc(v.name) + '</span><span class="v-year">' + v.year + '</span></div></button>'
+        : '<button class="uno-card missing" data-toggle-owned="' + v.id + '" aria-label="Mark ' + esc(v.name) + ' as owned">' +
+            '<div class="back"><span class="oval">UNO</span><span class="tap-hint">tap to flip to owned</span></div></button>';
+      return '<li class="shelf-item">' + card +
+        '<div class="shelf-info">' +
+          '<div class="shelf-name">' + esc(v.name) + '</div>' +
+          '<div class="shelf-meta">' + v.year + ' · ' + esc(v.players) + ' players · ' + esc(v.age) + ' · ' + esc(v.cards) + '</div>' +
+          '<div class="shelf-diff">' + esc(v.difference) + '</div>' +
+          '<div class="shelf-actions">' +
+            '<button class="icon-btn' + (e.wishlist ? ' on' : '') + '" data-toggle-wish="' + v.id + '" aria-label="Toggle wishlist for ' + esc(v.name) + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+              (e.wishlist ? 'Wanted' : 'Want it') + '</button>' +
+            '<button class="icon-btn" data-toggle-note="' + v.id + '" aria-label="Add a note for ' + esc(v.name) + '">Note</button>' +
+            '<button class="icon-btn" data-open-guide="' + v.id + '">Guide</button>' +
+          '</div>' +
+          '<div class="note-wrap" data-note-wrap="' + v.id + '"' + (openNotes[v.id] || e.note ? '' : ' hidden') + '>' +
+            '<textarea data-note="' + v.id + '" placeholder="A note about this version — where you got it, condition, price…" aria-label="Note for ' + esc(v.name) + '">' + esc(e.note || '') + '</textarea>' +
+            '<div class="note-saved" data-note-saved="' + v.id + '"></div>' +
+          '</div>' +
+        '</div></li>';
+    }).join('');
+    renderProgress();
+  }
+
+  // Debounce the owned flip so a double-tap cannot double-fire.
+  var lastToggleAt = 0;
+  $('#shelf').addEventListener('click', function (ev) {
+    var ownedBtn = ev.target.closest('[data-toggle-owned]');
+    var wishBtn = ev.target.closest('[data-toggle-wish]');
+    var noteBtn = ev.target.closest('[data-toggle-note]');
+    var guideBtn = ev.target.closest('[data-open-guide]');
+    if (ownedBtn) {
+      var now = Date.now();
+      if (now - lastToggleAt < 250) return;
+      lastToggleAt = now;
+      var e = entry(ownedBtn.dataset.toggleOwned);
+      e.owned = !e.owned;
+      saveState();
+      renderShelf();
+      renderGuideList();
+    } else if (wishBtn) {
+      var w = entry(wishBtn.dataset.toggleWish);
+      w.wishlist = !w.wishlist;
+      saveState();
+      renderShelf();
+    } else if (noteBtn) {
+      var id = noteBtn.dataset.toggleNote;
+      openNotes[id] = !openNotes[id];
+      renderShelf();
+      var ta = document.querySelector('[data-note="' + id + '"]');
+      if (ta && openNotes[id]) ta.focus();
+    } else if (guideBtn) {
+      openGuide(guideBtn.dataset.openGuide);
     }
   });
 
-  if (pwaInstallBtn) {
-    pwaInstallBtn.addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        console.log('[PWA] User response:', outcome);
-        deferredInstallPrompt = null;
-        pwaInstallBtn.classList.add('hidden');
-      }
-    });
-  }
-
-  // Navigation Logic
-  function openChatView(variantName = 'Flip') {
-    activeVariant = variantName;
-    if (activeVariantTitle) activeVariantTitle.textContent = `Uno ${variantName}!`.replace('Uno Uno', 'Uno');
-    if (initialSessionVariantLabel) initialSessionVariantLabel.textContent = `Uno ${variantName}`;
-
-    homeView.classList.add('hidden');
-    chatView.classList.remove('hidden');
-    chatView.classList.add('flex');
-
-    renderQuickPills(variantName);
-  }
-
-  function openHomeView() {
-    chatView.classList.add('hidden');
-    chatView.classList.remove('flex');
-    homeView.classList.remove('hidden');
-  }
-
-  const navLibraryBtn = document.getElementById('navLibraryBtn');
-
-  if (backToHomeBtn) backToHomeBtn.addEventListener('click', openHomeView);
-  if (navRulesBtn) navRulesBtn.addEventListener('click', () => openChatView(activeVariant));
-  if (navSearchBtn) navSearchBtn.addEventListener('click', () => {
-    openHomeView();
-    if (variantSearch) variantSearch.focus();
-  });
-  if (navLibraryBtn) navLibraryBtn.addEventListener('click', () => {
-    openHomeView();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('#shelf').addEventListener('input', function (ev) {
+    var ta = ev.target.closest('[data-note]');
+    if (!ta) return;
+    var e = entry(ta.dataset.note);
+    e.note = ta.value;
+    saveState();
+    var saved = document.querySelector('[data-note-saved="' + ta.dataset.note + '"]');
+    if (saved) saved.textContent = 'Saved';
   });
 
-  // Variant Cards Click
-  variantCards.forEach(card => {
-    card.addEventListener('click', () => {
-      const v = card.getAttribute('data-variant');
-      openChatView(v);
-    });
+  $('#search').addEventListener('input', function (ev) {
+    query = ev.target.value.trim();
+    renderShelf();
+  });
+  $('#chips').addEventListener('click', function (ev) {
+    var chip = ev.target.closest('.chip');
+    if (!chip) return;
+    filter = chip.dataset.filter;
+    $$('.chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+    renderShelf();
   });
 
-  // Drawer Controls
-  if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => {
-      drawer.classList.remove('hidden');
-      const inner = drawer.querySelector('div');
-      setTimeout(() => {
-        drawer.classList.add('opacity-100');
-        if (inner) inner.classList.remove('-translate-x-full');
-      }, 10);
-    });
+  /* ---------------- guide ---------------- */
+  function renderGuideList() {
+    $('#guide-list').innerHTML = VERSIONS.map(function (v) {
+      var e = state[v.id];
+      var owned = e && e.owned
+        ? '<span class="owned-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' : '';
+      return '<li><button class="guide-row" data-guide="' + v.id + '">' +
+        '<span class="dot" style="background:' + colourFor(v) + '"></span>' +
+        '<span><span class="g-name">' + esc(v.name) + '</span><br><span class="g-meta">' + v.year + ' · ' + esc(v.players) + ' players</span></span>' +
+        owned +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>' +
+        '</button></li>';
+    }).join('');
   }
 
-  function closeDrawer() {
-    if (!drawer) return;
-    const inner = drawer.querySelector('div');
-    if (inner) inner.classList.add('-translate-x-full');
-    drawer.classList.remove('opacity-100');
-    setTimeout(() => {
-      drawer.classList.add('hidden');
-    }, 300);
-  }
-
-  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-  if (drawer) {
-    drawer.addEventListener('click', (e) => {
-      if (e.target === drawer) closeDrawer();
-    });
-  }
-
-  drawerLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const v = link.getAttribute('data-variant');
-      closeDrawer();
-      openChatView(v);
-    });
+  $('#guide-list').addEventListener('click', function (ev) {
+    var row = ev.target.closest('[data-guide]');
+    if (row) openGuide(row.dataset.guide);
   });
 
-  // Search Bar Filter
-  if (variantSearch) {
-    variantSearch.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      variantCards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        if (text.includes(query)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
+  function openGuide(id) {
+    var v = byId[id];
+    if (!v) return;
+    setLastViewed(id);
+    syncChatPicker();
+    var e = entry(id);
+    $('#guide-list-view').hidden = true;
+    var detail = $('#guide-detail-view');
+    detail.hidden = false;
+    $('#guide-detail').innerHTML =
+      '<div class="detail-band" style="background:' + colourFor(v) + '"></div>' +
+      '<h2>' + esc(v.name) + '</h2>' +
+      '<div class="facts">' +
+        '<div class="fact"><b>' + v.year + '</b><span>Released</span></div>' +
+        '<div class="fact"><b>' + esc(v.players) + '</b><span>Players</span></div>' +
+        '<div class="fact"><b>' + esc(v.age) + '</b><span>Age</span></div>' +
+        '<div class="fact"><b>' + esc(v.cards) + '</b><span>Contents</span></div>' +
+      '</div>' +
+      '<h3>What makes it different</h3><p>' + esc(v.difference) + '</p>' +
+      '<h3>Rulebook</h3><p>' + esc(v.rulebook) + '</p>' +
+      (v.notes ? '<div class="note-box"><b>Edition note.</b> ' + esc(v.notes) + '</div>' : '') +
+      '<h3>Sources</h3><div class="sources">' +
+        v.sources.map(function (s) { return '<a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s) + '</a>'; }).join('') +
+      '</div>' +
+      '<div class="detail-actions">' +
+        '<button class="icon-btn' + (e.owned ? ' primary' : '') + '" id="detail-owned">' + (e.owned ? 'Owned — tap to unmark' : 'Mark as owned') + '</button>' +
+        '<button class="icon-btn' + (e.wishlist ? ' on' : '') + '" id="detail-wish">' + (e.wishlist ? 'On wishlist' : 'Add to wishlist') + '</button>' +
+        '<button class="icon-btn" id="detail-chat">Ask the rules chat</button>' +
+      '</div>';
+    $('#detail-owned').addEventListener('click', function () {
+      e.owned = !e.owned; saveState(); renderShelf(); renderGuideList(); openGuide(id);
     });
+    $('#detail-wish').addEventListener('click', function () {
+      e.wishlist = !e.wishlist; saveState(); renderShelf(); openGuide(id);
+    });
+    $('#detail-chat').addEventListener('click', function () { showTab('chat'); });
+    showTab('guide');
+    window.scrollTo(0, 0);
   }
 
-  // Header Dropdown in Chat View
-  if (variantSelectorDropdownBtn && variantDropdownMenu) {
-    variantSelectorDropdownBtn.addEventListener('click', () => {
-      variantDropdownMenu.classList.toggle('hidden');
-    });
+  $('#guide-back').addEventListener('click', function () {
+    $('#guide-detail-view').hidden = true;
+    $('#guide-list-view').hidden = false;
+  });
 
-    document.addEventListener('click', (e) => {
-      if (!variantSelectorDropdownBtn.contains(e.target) && !variantDropdownMenu.contains(e.target)) {
-        variantDropdownMenu.classList.add('hidden');
-      }
-    });
+  /* ---------------- chat ---------------- */
+  function syncChatPicker() {
+    var sel = $('#chat-version');
+    var current = sel.value || lastViewed();
+    sel.innerHTML = VERSIONS.map(function (v) {
+      return '<option value="' + v.id + '"' + (v.id === current ? ' selected' : '') + '>' + esc(v.name) + '</option>';
+    }).join('');
+  }
+  $('#chat-version').addEventListener('change', function (ev) { setLastViewed(ev.target.value); });
 
-    dropdownItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const v = item.getAttribute('data-variant');
-        variantDropdownMenu.classList.add('hidden');
-        openChatView(v);
-      });
-    });
+  function addMsg(text, kind) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + kind;
+    div.textContent = text;
+    $('#messages').appendChild(div);
+    div.scrollIntoView({ block: 'nearest' });
+    return div;
   }
 
-  // Quick Question Pills
-  function renderQuickPills(variant) {
-    if (!quickPillsContainer) return;
-    quickPillsContainer.innerHTML = '';
-
-    const questions = QUICK_QUESTIONS[variant] || QUICK_QUESTIONS['Classic'];
-    questions.forEach(q => {
-      const btn = document.createElement('button');
-      btn.className = 'whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#ffffff] border border-[#e4beb9] text-[#1c1b19] font-mono text-xs hover:border-[#d02b2b] transition-colors active:scale-95 shadow-sm';
-      btn.textContent = q;
-      btn.addEventListener('click', () => {
-        sendUserQuery(q);
-      });
-      quickPillsContainer.appendChild(btn);
-    });
+  function setSending(busy) {
+    $('#chat-send').disabled = busy;
+    $('#chat-input').disabled = busy;
   }
 
-  // Chat Form Submission
-  if (chatForm) {
-    chatForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
-      if (text) {
-        sendUserQuery(text);
-      }
-    });
-  }
-
-  async function sendUserQuery(userText) {
-    if (chatInput) chatInput.value = '';
-
-    appendUserMessage(userText);
-    const thinkingId = 'thinking-' + Date.now();
-    appendThinkingState(thinkingId);
-
-    if (telemetryStatusText) telemetryStatusText.textContent = `Consulting rulebook...`;
-    if (telemetryScoreText) telemetryScoreText.textContent = `Computing RAG...`;
-
+  async function askChat(question, versionId) {
+    var q = (question || '').trim();
+    if (!q) return;
+    lastChatQuestion = { q: q, versionId: versionId };
+    addMsg(q, 'user');
+    var typing = addMsg('Thinking…', 'ai');
+    typing.classList.add('typing');
+    setSending(true);
     try {
-      const response = await fetch('/api/chat', {
+      var resp = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: userText, version: activeVariant })
+        body: JSON.stringify({ version: versionId, question: q }),
       });
-
-      const data = await response.json();
-      removeElement(thinkingId);
-
-      if (!response.ok || data.error) {
-        appendAIMessage(`⚠️ Referee Error: ${data.error || 'Unable to consult rulebook.'}`, false);
-        return;
-      }
-
-      if (data.telemetry) {
-        const score = data.telemetry.agentB.confidence;
-        const sourceLabel = data.telemetry.agentD.isRagSource ? 'Rulebook' : 'Web Search';
-        if (telemetryStatusText) telemetryStatusText.textContent = `Referee Engine Active (${data.telemetry.executionTimeMs}ms)`;
-        if (telemetryScoreText) telemetryScoreText.textContent = `Confidence: ${score.toFixed(2)} [${sourceLabel}]`;
-      }
-
-      appendAIMessage(data.answer, data.telemetry ? data.telemetry.agentD.isRagSource : true);
-
+      var data = await resp.json().catch(function () { return {}; });
+      typing.remove();
+      if (!resp.ok) throw new Error(data.error || 'The chat did not answer.');
+      addMsg(data.answer || 'No answer came back.', 'ai');
     } catch (err) {
-      console.error('[Chat Error]', err);
-      removeElement(thinkingId);
-      appendAIMessage(`⚠️ Referee Offline: Could not connect to API server.\n\n📖 [Source: Official UNO ${activeVariant} Rulebook]`, true);
+      typing.remove();
+      var box = addMsg(err.message + ' ', 'err');
+      var retry = document.createElement('button');
+      retry.className = 'icon-btn retry';
+      retry.textContent = 'Retry';
+      retry.addEventListener('click', function () {
+        box.remove();
+        askChat(lastChatQuestion.q, lastChatQuestion.versionId);
+      });
+      box.appendChild(retry);
+    } finally {
+      setSending(false);
     }
   }
 
-  function appendUserMessage(text) {
-    const div = document.createElement('div');
-    div.className = 'flex flex-col items-end gap-1';
-    div.innerHTML = `
-      <div class="bg-[#ffffff] border border-[#e4beb9] text-[#1c1b19] px-3.5 py-2.5 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">
-        <p class="font-body text-xs leading-relaxed">${escapeHtml(text)}</p>
-      </div>
-      <span class="text-[9px] font-mono text-[#5b403d]/50 px-2 uppercase">SENT</span>
-    `;
-    chatMessageList.appendChild(div);
-    scrollToBottom();
+  $('#chat-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var input = $('#chat-input');
+    var q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    askChat(q, $('#chat-version').value);
+  });
+
+  /* ---------------- scan ---------------- */
+  function stopCamera() {
+    if (scanStream) {
+      scanStream.getTracks().forEach(function (t) { t.stop(); });
+      scanStream = null;
+    }
+    var video = $('#scan-video');
+    video.hidden = true;
+    video.srcObject = null;
+    $('#frame-guide').hidden = true;
+    $('#scan-capture').disabled = true;
   }
 
-  function appendThinkingState(id) {
-    const div = document.createElement('div');
-    div.id = id;
-    div.className = 'flex flex-col items-start gap-1.5 mt-2';
-    div.innerHTML = `
-      <div class="flex items-center gap-2 mb-0.5">
-        <span class="font-mono text-[11px] text-[#d02b2b] font-bold uppercase tracking-wider">UNO AI REFEREE</span>
-        <span class="text-[10px] text-[#5b403d]/60">Thinking...</span>
-      </div>
-      <div class="referee-message-accent pl-3.5 w-full">
-        <div class="flex items-center justify-start py-2">
-          <span class="thinking-text font-mono text-xs text-[#5b403d]/60"></span>
-        </div>
-      </div>
-    `;
-    chatMessageList.appendChild(div);
-    scrollToBottom();
+  function showScanError(msg) {
+    var box = document.createElement('div');
+    box.className = 'scan-error';
+    box.textContent = msg;
+    var status = $('#scan-status');
+    status.innerHTML = '';
+    status.appendChild(box);
   }
 
-  function appendAIMessage(answerText, isRagSource) {
-    const div = document.createElement('div');
-    div.className = 'flex flex-col items-start gap-1.5';
-
-    let cleanText = answerText
-      .replace(/\n\n📖 \[Source:.*\]/gi, '')
-      .replace(/\n\n🌐 \[Source:.*\]/gi, '')
-      .trim();
-
-    const badgeHtml = isRagSource
-      ? `<div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#ffffff] rounded-full border border-[#e4beb9] inline-flex">
-           <span class="material-symbols-outlined text-[13px] text-[#5b403d]">menu_book</span>
-           <span class="font-mono text-[10px] text-[#5b403d]">Official Rulebook</span>
-         </div>`
-      : `<div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#ffffff] rounded-full border border-[#e4beb9] inline-flex">
-           <span class="material-symbols-outlined text-[13px] text-[#5b403d]">group</span>
-           <span class="font-mono text-[10px] text-[#5b403d]">Community Ruling</span>
-         </div>`;
-
-    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    div.innerHTML = `
-      <div class="flex items-center gap-2 mb-0.5">
-        <span class="font-mono text-[11px] text-[#d02b2b] font-bold uppercase tracking-wider">UNO AI REFEREE</span>
-        <span class="text-[10px] text-[#5b403d]/60">${nowStr}</span>
-      </div>
-      <div class="referee-message-accent pl-3.5 max-w-[95%]">
-        <div class="font-body text-xs text-[#1c1b19] leading-relaxed mb-2">
-          ${formatFormattedText(cleanText)}
-        </div>
-        ${badgeHtml}
-      </div>
-    `;
-
-    chatMessageList.appendChild(div);
-    scrollToBottom();
-  }
-
-  // =================================================================
-  // CAMERA CARD SCANNER LOGIC
-  // =================================================================
-
-  async function startCameraScanner() {
-    if (!scannerModal) return;
-    scannerModal.classList.remove('hidden');
-    scannerModal.classList.add('flex');
-
-    if (scannerResultDrawer) scannerResultDrawer.classList.add('hidden');
-    if (cameraErrorBox) cameraErrorBox.classList.add('hidden');
-
+  $('#scan-start').addEventListener('click', async function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showScanError('This browser cannot open the camera here. Use "Upload photo" instead — pick a photo of the card from your gallery.');
+      return;
+    }
     try {
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(t => t.stop());
-      }
-
-      const constraints = {
-        video: {
-          facingMode: facingMode,
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        }
-      };
-
-      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-      if (scannerVideo) {
-        scannerVideo.srcObject = mediaStream;
-        await scannerVideo.play();
-      }
-      console.log('[Camera Scanner] Webcam stream initialized successfully.');
+      scanStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+        audio: false,
+      });
+      var video = $('#scan-video');
+      video.srcObject = scanStream;
+      await video.play();
+      $('#scan-placeholder').hidden = true;
+      $('#scan-preview').hidden = true;
+      video.hidden = false;
+      $('#frame-guide').hidden = false;
+      $('#scan-capture').disabled = false;
+      $('#scan-result').innerHTML = '';
+      $('#scan-status').innerHTML = '';
     } catch (err) {
-      console.warn('[Camera Scanner] Camera access failed or denied:', err);
-      if (cameraErrorBox) cameraErrorBox.classList.remove('hidden');
+      showScanError('The camera could not be opened (' + (err.name || 'blocked') + '). Check the camera permission, or use "Upload photo" instead.');
     }
+  });
+
+  function downscaleToJpeg(img, maxSide) {
+    var scale = Math.min(1, maxSide / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round((img.naturalWidth || img.width) * scale);
+    canvas.height = Math.round((img.naturalHeight || img.height) * scale);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.8);
   }
 
-  function stopCameraScanner() {
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(t => t.stop());
-      mediaStream = null;
-    }
-    if (scannerModal) {
-      scannerModal.classList.add('hidden');
-      scannerModal.classList.remove('flex');
-    }
+  function stagePhoto(dataUrl) {
+    scanDataUrl = dataUrl;
+    stopCamera();
+    var preview = $('#scan-preview');
+    preview.src = dataUrl;
+    preview.hidden = false;
+    $('#scan-placeholder').hidden = true;
+    $('#scan-confirm').hidden = false;
+    $('#scan-result').innerHTML = '';
+    $('#scan-status').innerHTML = '';
   }
 
-  async function captureAndScanCard(customCardHint = null) {
-    let cardHint = customCardHint;
+  $('#scan-capture').addEventListener('click', function () {
+    var video = $('#scan-video');
+    if (!video.videoWidth) return;
+    var tmp = document.createElement('canvas');
+    tmp.width = video.videoWidth;
+    tmp.height = video.videoHeight;
+    tmp.getContext('2d').drawImage(video, 0, 0);
+    var img = new Image();
+    img.onload = function () { stagePhoto(downscaleToJpeg(img, 1024)); };
+    img.src = tmp.toDataURL('image/jpeg', 0.92);
+  });
 
-    if (!cardHint && scannerVideo && scannerCanvas) {
-      const context = scannerCanvas.getContext('2d');
-      scannerCanvas.width = scannerVideo.videoWidth || 640;
-      scannerCanvas.height = scannerVideo.videoHeight || 480;
-      context.drawImage(scannerVideo, 0, 0, scannerCanvas.width, scannerCanvas.height);
-      
-      const cardOptions = [
-        "Wild Draw 4", "Draw 2", "Skip", "Reverse", "Flip Card", "Draw 5", 
-        "Skip Everyone", "Wild Draw Color", "Wild Draw 10", "Mercy Rule 25", 
-        "7-Swap", "0-Pass", "Wild Forced Swap", "Discard All"
-      ];
-      cardHint = cardOptions[Math.floor(Math.random() * cardOptions.length)];
-    }
+  $('#scan-upload-btn').addEventListener('click', function () { $('#scan-file').click(); });
+  $('#scan-file').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () { stagePhoto(downscaleToJpeg(img, 1024)); };
+      img.onerror = function () { showScanError('That file could not be read as a photo. Try another one.'); };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+    ev.target.value = '';
+  });
 
-    if (!cardHint) cardHint = "Wild Draw 4";
+  $('#scan-retake').addEventListener('click', function () {
+    scanDataUrl = null;
+    $('#scan-confirm').hidden = true;
+    $('#scan-preview').hidden = true;
+    $('#scan-placeholder').hidden = false;
+    $('#scan-result').innerHTML = '';
+  });
 
-    if (scannedCardTitle) scannedCardTitle.textContent = `Scanning: ${cardHint}...`;
-    if (scannedCardRuleText) scannedCardRuleText.textContent = "Querying UNO Referee Rulebook...";
-    if (scannedCardVariantLabel) scannedCardVariantLabel.textContent = `UNO ${activeVariant.toUpperCase()}`;
-    if (scannerResultDrawer) scannerResultDrawer.classList.remove('hidden');
-
+  $('#scan-send').addEventListener('click', async function () {
+    if (!scanDataUrl) return;
+    var status = $('#scan-status');
+    status.innerHTML = '<p><span class="spinner"></span>Reading the card…</p>';
+    $('#scan-result').innerHTML = '';
+    $('#scan-send').disabled = true;
     try {
-      const res = await fetch('/api/scan', {
+      var resp = await fetch('/api/scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ version: activeVariant, cardHint })
+        body: JSON.stringify({ image: scanDataUrl, version: lastViewed() }),
       });
-
-      const data = await res.json();
-      lastScannedRuling = data;
-
-      if (scannedCardTitle) scannedCardTitle.textContent = data.cardName || cardHint;
-      if (scannedCardVariantLabel) scannedCardVariantLabel.textContent = `UNO ${(data.version || activeVariant).toUpperCase()}`;
-      if (scannedCardRuleText) {
-        scannedCardRuleText.innerHTML = formatFormattedText(data.answer || data.rule);
-      }
-
+      var data = await resp.json().catch(function () { return {}; });
+      if (!resp.ok) throw new Error(data.error || 'The scan did not work.');
+      renderScanResult(data);
     } catch (err) {
-      console.error('[Scan API Error]', err);
-      if (scannedCardRuleText) {
-        scannedCardRuleText.innerHTML = `<strong>OFFICIAL RULING:</strong> Match cards by color or number. Play special action cards according to booklet instructions.`;
-      }
+      var box = document.createElement('div');
+      box.className = 'scan-error';
+      box.textContent = err.message + ' ';
+      var retry = document.createElement('button');
+      retry.className = 'icon-btn';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', function () { $('#scan-send').click(); });
+      box.appendChild(retry);
+      status.innerHTML = '';
+      status.appendChild(box);
+    } finally {
+      status.innerHTML = '';
+      $('#scan-send').disabled = false;
     }
-  }
+  });
 
-  // Switch Front/Back Camera
-  if (switchCameraBtn) {
-    switchCameraBtn.addEventListener('click', () => {
-      facingMode = (facingMode === 'environment') ? 'user' : 'environment';
-      startCameraScanner();
-    });
-  }
-
-  // Toggle Flash
-  if (toggleFlashBtn) {
-    toggleFlashBtn.addEventListener('click', async () => {
-      if (!mediaStream) return;
-      const track = mediaStream.getVideoTracks()[0];
-      if (track && track.getCapabilities && track.getCapabilities().torch) {
-        flashOn = !flashOn;
-        try {
-          await track.applyConstraints({ advanced: [{ torch: flashOn }] });
-        } catch (e) {
-          console.warn('[Flash error]', e);
-        }
-      } else {
-        alert("Flashlight not supported on this camera.");
-      }
-    });
-  }
-
-  // Connect Scanner Triggers
-  if (openScannerBannerBtn) openScannerBannerBtn.addEventListener('click', startCameraScanner);
-  if (floatingScanBtn) floatingScanBtn.addEventListener('click', startCameraScanner);
-  if (headerScanBtn) headerScanBtn.addEventListener('click', startCameraScanner);
-  if (chatScannerBtn) chatScannerBtn.addEventListener('click', startCameraScanner);
-  if (inputScanBtn) inputScanBtn.addEventListener('click', startCameraScanner);
-  if (closeScannerBtn) closeScannerBtn.addEventListener('click', stopCameraScanner);
-  if (captureCardBtn) captureCardBtn.addEventListener('click', () => captureAndScanCard());
-
-  // Rescan & Ask Followup Buttons
-  if (rescanCardBtn) {
-    rescanCardBtn.addEventListener('click', () => {
-      if (scannerResultDrawer) scannerResultDrawer.classList.add('hidden');
-    });
-  }
-
-  if (askFollowUpBtn) {
-    askFollowUpBtn.addEventListener('click', () => {
-      stopCameraScanner();
-      openChatView(activeVariant);
-      if (lastScannedRuling && lastScannedRuling.cardName) {
-        sendUserQuery(`How does the ${lastScannedRuling.cardName} work in UNO ${activeVariant}?`);
-      }
-    });
-  }
-
-  // Quick Preset Selector in Scanner Modal
-  if (quickCardPresetBtn) {
-    quickCardPresetBtn.addEventListener('click', () => {
-      const presets = ["Wild Draw 4", "Draw 2", "Flip Card", "Wild Draw 10", "Skip Everyone", "7-Swap"];
-      const choice = prompt("Select or type card to scan:", presets[Math.floor(Math.random() * presets.length)]);
-      if (choice) {
-        captureAndScanCard(choice);
-      }
-    });
-  }
-
-  // File Upload Fallbacks
-  function handleFileInputScan(e) {
-    const file = e.target.files[0];
-    if (file) {
-      captureAndScanCard(file.name.replace(/\.[^/.]+$/, ""));
+  function renderScanResult(data) {
+    var box = $('#scan-result');
+    if (!data.cardName) {
+      box.innerHTML = '<div class="scan-error">' + esc(data.message || 'No UNO card is clearly visible in that photo. Hold the card flat, in good light, and fill the frame with it.') + '</div>';
+      return;
     }
+    var col = data.colour === 'red' ? '#DA291C'
+      : data.colour === 'blue' ? '#0072BC'
+      : data.colour === 'green' ? '#009444'
+      : data.colour === 'yellow' ? '#FFD500' : '#161616';
+    var chips = (data.versions || []).map(function (id) {
+      var v = byId[id];
+      if (!v) return '';
+      return '<button class="v-chip" data-scan-guide="' + id + '">' + esc(v.name) + '</button>';
+    }).join('');
+    box.innerHTML =
+      '<div class="result-card"><div class="band" style="background:' + col + '"></div><div class="result-body">' +
+      (data.certain ? '' : '<div class="uncertain">Looks like… ' + esc(data.message || 'This is my best read of the photo, but it is not certain — check the card yourself before trusting it.') + '</div>') +
+      '<h3>' + esc(data.cardName) + '</h3>' +
+      (data.rule ? '<p class="rule">' + esc(data.rule) + '</p>' : '') +
+      (chips
+        ? '<div class="versions-title">Included in these versions</div><div class="version-chips">' + chips + '</div>'
+        : '<p class="rule">This card does not appear in the 25 versions’ rulebooks as written.</p>') +
+      '</div></div>';
   }
 
-  if (fallbackFileInput) fallbackFileInput.addEventListener('change', handleFileInputScan);
-  if (scannerFileInput) scannerFileInput.addEventListener('change', handleFileInputScan);
+  $('#scan-result').addEventListener('click', function (ev) {
+    var chip = ev.target.closest('[data-scan-guide]');
+    if (chip) openGuide(chip.dataset.scanGuide);
+  });
 
-  // Helper Utility Functions
-  function removeElement(id) {
-    const el = document.getElementById(id);
-    if (el) el.remove();
-  }
-
-  function scrollToBottom() {
-    const main = chatView.querySelector('main');
-    if (main) main.scrollTop = main.scrollHeight;
-  }
-
-  function formatFormattedText(text) {
-    if (!text) return '';
-
-    let html = text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-
-    html = html.replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/gi, '<u class="underline decoration-[#d02b2b]/60 decoration-2">$1</u>');
-    html = html.replace(/\[u\](.*?)\[\/u\]/gi, '<u class="underline decoration-[#d02b2b]/60 decoration-2">$1</u>');
-    html = html.replace(/(\*\*|__)(.*?)\1/g, '<strong class="font-bold text-[#d02b2b]">$2</strong>');
-    html = html.replace(/(\*|_)(.*?)\1/g, '<em class="italic">$2</em>');
-    html = html.replace(/~~(.*?)~~/g, '<del class="line-through opacity-70">$1</del>');
-    html = html.replace(/`([^`]+)`/g, '<code class="bg-[#ece7e2] px-1.5 py-0.5 rounded font-mono text-xs text-[#1c1b19]">$1</code>');
-    html = html.replace(/\n/g, '<br>');
-
-    return html;
-  }
-
-  function escapeHtml(text) {
-    return text
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  // Initial Setup
-  renderQuickPills(activeVariant);
-});
+  /* ---------------- boot ---------------- */
+  loadState();
+  fetch('/data/versions.json')
+    .then(function (r) { if (!r.ok) throw new Error('versions.json failed to load'); return r.json(); })
+    .then(function (data) {
+      VERSIONS = data.versions || [];
+      VERSIONS.forEach(function (v) { byId[v.id] = v; });
+      renderShelf();
+      renderGuideList();
+      syncChatPicker();
+    })
+    .catch(function (err) {
+      $('#shelf').innerHTML = '<li class="empty-state">The version list could not be loaded. Check your connection and reload.</li>';
+    });
+})();

@@ -1,68 +1,51 @@
-# 🎲 uno.ai — Official AI Referee & Rule Engine
+# uno.ai — UNO Collector
 
-An instant mobile AI Referee for all official Mattel UNO card game variants (**Classic**, **UNO Flip!**, **Show 'Em No Mercy**, **UNO All Wild**, **UNO Attack**, **UNO Flex**, and **UNO Express**).
+A mobile-first tracker for UNO collectors. Track all 25 UNO versions you own,
+read what makes each one different, ask the rules chatbot (answers come from
+that version's rulebook), and scan a card with your camera to identify it.
 
-![uno.ai Banner](public/icons/icon-192.png)
+Live: https://use-unoai.vercel.app
 
-## ✨ Key Features
+## Features
 
-- **📖 7 Official Rulebook Datasets**: Powered by direct RAG vector search across official Mattel PDF rule booklets.
-- **📷 Camera Card Rule Scanner (Lens Scan)**: Point smartphone camera or webcam at any card to instantly detect the card and display its official rule.
-- **🤖 Phoebus-Nova AI Referee Pipeline**: Multi-agent pipeline (Agent A Router → Agent B RAG Vector Engine → Agent C Tavily Fallback → Agent D Synthesizer).
-- **🎨 Tactile Paper Grain Design System**: Warm felt paper texture, rich-text response formatting (BOLD, italics, underline), and mobile-first responsive layout.
-- **🛡️ High Security**: Strict backend API key isolation, CORS restrictions, rate limiting, and prompt injection defense.
+- **Collection** — checklist of all 25 versions, owned toggle, wishlist flag
+  (separate from owned), notes per version, search + filters, progress ring
+  and stats. Saved on your device (localStorage).
+- **Guide** — what makes each version different, players, age, card count,
+  full rulebook summary, edition notes, sources.
+- **Rules chat** — pick a version, ask a question, get an answer from that
+  version's rulebook only.
+- **Camera scan** — point the camera at a UNO card; a vision model identifies
+  it and tells you what it does and which versions include it. If the card
+  is not clearly visible, it says so instead of guessing.
 
----
+## Stack
 
-## 🛠️ Tech Stack
+Vanilla HTML/CSS/JS frontend (`public/`), Node + Express server (`api/`,
+a Vercel serverless function; `server.js` runs it locally). No build step.
+Rulebook data lives in `public/data/versions.json` — one file, 25 versions,
+researched against Mattel's official instruction sheets.
 
-- **Frontend**: HTML5, Vanilla CSS, TailwindCSS, JavaScript (ES6+), WebCam `getUserMedia` API
-- **Backend**: Node.js, Express.js, RAG Vector Search Engine
-- **AI Model**: Phoebus-Nova / OpenRouter Nemotron 9B
-- **Deployment**: Vercel / Render / Amazon Appstore APK
+## Setup
 
----
+```bash
+npm install
+cp .env.example .env   # then fill in your key — .env is gitignored, never commit it
+npm run dev            # http://localhost:3000
+```
 
-## 🚀 Quick Start (Local Development)
+## Environment variables (server only)
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/uno-ai.git
-   cd uno-ai
-   ```
+| Variable | What it is |
+| --- | --- |
+| `OPENROUTER_API_KEY` | OpenRouter key. Lives in Vercel's project settings, never in the repo or the browser. |
+| `NEMOTRON_MODEL` | Chat model (default: `nvidia/nemotron-3-ultra-550b-a55b:free`). |
+| `UNO_VISION_MODEL` | Scan vision model (default: `nvidia/nemotron-3.5-super-vl:free`). |
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+The browser never sees the key: the server proxies every AI call.
 
-3. **Configure Environment Variables**:
-   Create a `.env` file in the root directory:
-   ```env
-   PORT=3000
-   OPENROUTER_API_KEY=your_openrouter_api_key_here
-   NEMOTRON_MODEL=nvidia/nemotron-nano-9b-v2:free
-   ```
+## Deploy
 
-4. **Run Dev Server**:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser!
-
----
-
-## 🌐 Deploy to Vercel / Render (Free)
-
-This project includes a pre-configured `vercel.json` for 1-click free serverless deployment on Vercel or Render.
-
-1. Push code to GitHub.
-2. Connect repository to [Vercel](https://vercel.com) or [Render](https://render.com).
-3. Set environment variable `OPENROUTER_API_KEY`.
-4. Deploy!
-
----
-
-## 📜 License
-
-MIT License © uno.ai Team
+The Vercel project (`uno.ai`) is not Git-linked. Deploy from the Vercel
+dashboard/connector with the files in this repo; `vercel.json` rewrites
+`/api/*` to the serverless function. The domain is `use-unoai.vercel.app`.

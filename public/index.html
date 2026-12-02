@@ -1,495 +1,170 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>uno.ai — Official AI Referee</title>
-  
-  <!-- PWA Metadata & Manifest -->
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#fdf9f3">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="uno.ai">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-
-  <!-- Google Fonts & Material Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-
-  <!-- Tailwind CSS & Custom Theme Config -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    try {
-      tailwind.config = {
-        theme: {
-          extend: {
-            "colors": {
-              "uno-crimson": "#d02b2b",
-              "primary": "#d02b2b",
-              "primary-container": "#d02b2b",
-              "on-primary-container": "#ffecea",
-              "surface": "#fdf9f3",
-              "surface-container": "#f2ede8",
-              "surface-container-low": "#f7f3ee",
-              "surface-container-high": "#ece7e2",
-              "surface-container-lowest": "#ffffff",
-              "surface-variant": "#e6e2dd",
-              "outline": "#906f6c",
-              "outline-variant": "#e4beb9",
-              "on-surface": "#1c1b19",
-              "on-surface-variant": "#5b403d",
-              "background": "#fdf9f3"
-            },
-            "borderRadius": {
-              "DEFAULT": "0.25rem",
-              "lg": "0.5rem",
-              "xl": "0.75rem",
-              "2xl": "1.25rem",
-              "3xl": "1.5rem",
-              "full": "9999px"
-            },
-            "fontFamily": {
-              "display": ["Inter", "sans-serif"],
-              "headline": ["Manrope", "sans-serif"],
-              "body": ["Inter", "sans-serif"],
-              "mono": ["JetBrains Mono", "monospace"]
-            }
-          }
-        }
-      }
-    } catch (_e) {}
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1210">
+<meta name="description" content="Track your collection of all 25 UNO versions, read every rulebook, ask the rules chatbot, and scan cards with your camera.">
+<title>uno.ai — UNO Collector</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body class="bg-surface font-body text-on-surface select-none overflow-x-hidden paper-texture">
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="wordmark">UNO</div>
+    <div class="masthead-sub"><strong>uno.ai — Collector</strong><br>25 versions. One shelf.</div>
+  </header>
 
-  <!-- ================================================================= -->
-  <!-- VIEW 1: HOME VIEW -->
-  <!-- ================================================================= -->
-  <div id="homeView" class="transition-opacity duration-300">
-    
-    <!-- TopAppBar -->
-    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-[#fdf9f3]/95 backdrop-blur-md border-b border-[#e4beb9]">
-      <div class="flex items-center gap-2.5">
-        <button id="menuBtn" class="p-2 -ml-2 rounded-full hover:bg-[#f2ede8] text-[#d02b2b] active:scale-95 transition-all">
-          <span class="material-symbols-outlined text-2xl">menu</span>
-        </button>
-        <div class="flex flex-col">
-          <h1 class="font-headline text-lg font-black text-[#d02b2b] uppercase tracking-tighter leading-none italic">UNO AI</h1>
-          <span class="text-[9px] font-mono uppercase tracking-widest text-[#5b403d] font-bold opacity-80">Official Rule Engine</span>
-        </div>
+  <!-- ============ COLLECTION ============ -->
+  <section class="panel active" id="panel-collection" aria-label="Collection">
+    <h2>Your shelf</h2>
+    <p class="lede">Tap a card to flip it to owned. Star the ones you want next.</p>
+
+    <div class="progress-wrap">
+      <div class="ring" role="img" aria-label="Collection progress">
+        <svg viewBox="0 0 96 96">
+          <circle class="ring-bg" cx="48" cy="48" r="40"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="48" cy="48" r="40"></circle>
+        </svg>
+        <div class="ring-label"><b id="ring-count">0/25</b><span>owned</span></div>
       </div>
-      <div class="flex items-center gap-1">
-        <button id="headerScanBtn" class="p-2 rounded-full hover:bg-[#f2ede8] text-[#d02b2b] transition-colors" title="Scan Card">
-          <span class="material-symbols-outlined text-xl">camera_alt</span>
-        </button>
-        <button id="pwaInstallBtn" class="hidden items-center gap-1 px-3 py-1.5 rounded-full bg-[#d02b2b] text-white text-xs font-bold shadow-sm hover:brightness-110 transition-all">
-          <span class="material-symbols-outlined text-[15px]">download</span> Install
-        </button>
-      </div>
-    </header>
-
-    <main class="pt-20 pb-28 px-4 max-w-lg mx-auto">
-      
-      <!-- Welcome Hero Section -->
-      <section class="mb-5">
-        <span class="text-[#d02b2b] font-mono text-[10px] uppercase tracking-[0.2em] mb-1.5 block font-bold">Rule Library</span>
-        <h2 class="font-display text-3xl font-extrabold text-[#1c1b19] leading-tight mb-1.5 tracking-tight">The Ultimate<br/><span class="text-[#d02b2b]">UNO Collection</span></h2>
-        <p class="text-xs text-[#5b403d] max-w-xs leading-relaxed">Explore every twist and turn of the world's favorite card game.</p>
-      </section>
-
-      <!-- Search Bar -->
-      <div class="mb-6 relative">
-        <div class="relative flex items-center group">
-          <span class="material-symbols-outlined absolute left-3.5 text-[#5b403d] transition-colors group-focus-within:text-[#d02b2b] text-xl" data-icon="search">search</span>
-          <input type="text" id="variantSearch" placeholder="Search rules or game modes..." class="w-full bg-[#ffffff] border border-[#e4beb9] rounded-2xl py-3 pl-11 pr-4 font-body text-xs text-[#1c1b19] placeholder:text-[#5b403d]/50 focus:outline-none focus:ring-2 focus:ring-[#d02b2b]/30 shadow-sm">
-        </div>
-      </div>
-
-      <!-- Featured Hero Card: Show 'Em No Mercy -->
-      <section class="mb-6">
-        <div class="flex justify-between items-end mb-3">
-          <h3 class="font-headline text-base font-bold text-[#1c1b19]">Featured Variant</h3>
-          <span class="text-[10px] font-mono text-[#d02b2b] font-bold uppercase tracking-widest">Brutal Mode</span>
-        </div>
-        <button class="variant-card relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#e4beb9] group shadow-lg text-left active:scale-[0.98] transition-transform" data-variant="No Mercy">
-          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHSZeuM_5Li8qxXt2xaGQ09pIir3sa9fwfYqxU-Ej_x8gx1S6eiIpXHX_rpBRF77SPY99Y3qohNfGyI4U4yy7pJXoqQfGYdcya-O7ITGSq-u1dAve-jQ4Q1mnAavzRBdesupwFDE71n-_wC8MGZAl76JYSqSoPNrGTRgPSevQIi8LE-H0Db-FRnKMV5JMKoUNiO8eZi9CoMZ7lOdmTM8SSbZ_ZejDVR5uQeOzoNRVBTc3zhs9JCKXEB08si5UKOmUWKYx_ISJpTpQ" alt="Show 'Em No Mercy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-          <div class="card-grain"></div>
-          <div class="absolute bottom-0 left-0 p-4 w-full text-left">
-            <div class="flex justify-between items-end">
-              <div>
-                <span class="premium-badge text-[9px] text-white font-bold px-2.5 py-0.5 rounded-full uppercase tracking-widest mb-1.5 inline-block">Brutal Mode</span>
-                <h4 class="font-headline text-xl font-black text-white mb-0.5 uppercase italic">Show 'Em No Mercy</h4>
-                <p class="text-[11px] text-white/70 font-body max-w-[200px] line-clamp-1">The most aggressive UNO ever made.</p>
-              </div>
-              <div class="bg-white/10 backdrop-blur-md p-2.5 rounded-full border border-white/20 group-hover:bg-[#d02b2b] group-hover:border-[#d02b2b] transition-all duration-300">
-                <span class="material-symbols-outlined text-white text-lg" data-icon="play_arrow">play_arrow</span>
-              </div>
-            </div>
-          </div>
-        </button>
-      </section>
-
-      <!-- Grid of Version Cards -->
-      <section id="variantGrid" class="grid grid-cols-2 gap-3">
-        
-        <!-- Classic UNO -->
-        <button class="variant-card col-span-2 flex flex-row items-center bg-[#ffffff] card-shadow rounded-2xl p-3.5 gap-3 text-left hover:bg-[#f7f3ee] transition-all active:scale-[0.98] group" data-variant="Classic">
-          <div class="w-20 h-20 rounded-xl overflow-hidden bg-white flex-shrink-0 relative">
-            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWEiGQ2-ShfFkcp4zMp6YwfaRkUo2fgT1ZibUTgptftzvRMBeAx4L-PhInVPhv9z5dLRk3njyjgsUT-p83kX8M6T5t_QePXelIjDpXV_cU2NDs0YbtfrDuR7i7SZAQ5vcPDYUlbY_IsbDDkWwZ8F2iWQXBG0vKp5L1ee9_1hZIP3GIbBB8Vanmn73APOMEfK0lTnmUa7stVTxpFHE--xcxX4jZzwMeyD4UFdwCAXWfOhBhX59Bkg1XgHTINhjgLKcqJgIK6s1OWtE" alt="Classic Uno" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-          </div>
-          <div class="flex-grow">
-            <div class="flex justify-between items-start">
-              <h3 class="font-bold text-base text-[#1c1b19] group-hover:text-[#d02b2b] transition-colors">Classic Uno</h3>
-              <span class="bg-[#feb22c]/20 text-[#815600] font-bold text-[9px] px-1.5 py-0.5 rounded uppercase border border-[#feb22c]/30">Legacy</span>
-            </div>
-            <p class="text-xs text-[#5b403d] line-clamp-2 mt-1">The game that started it all. Standard rules & tournament play.</p>
-          </div>
-        </button>
-
-        <!-- UNO Flip! -->
-        <button class="variant-card flex flex-col bg-[#ffffff] card-shadow rounded-2xl p-3 text-left hover:bg-[#f7f3ee] transition-all active:scale-[0.98] group" data-variant="Flip">
-          <div class="aspect-square rounded-xl overflow-hidden bg-white mb-2 relative">
-            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgD1WOwgYt3dPKg5ibYJTmvh65f1Bc1KnE4qVPOd7kk5atSDLx2m5rM6ocGgnx7KQNMRz1OAG7hJHOWehiLeR85Uy6VGYrSa4fdSQao3VXKQi8A5PBr5us4YG3hvrdgT0p-Jgtrz-ctcepLyHBKcX8a4mowAzcPLH1t5Iyl1mWwVbAZOujwW96aAH9pDpdIc3N8BZV9ymUd84COIjunm_g2oESUN0o520sD2sUZqH6isGiiCwfBu_iKoeebMy_NAB8Cd7eH1w2qk0" alt="Uno Flip!" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-[#1c1b19] text-sm group-hover:text-[#d02b2b] transition-colors">Uno Flip!</h3>
-          <span class="text-[10px] text-[#5b403d] font-medium mt-0.5">Dual-Sided Deck</span>
-        </button>
-
-        <!-- UNO All Wild -->
-        <button class="variant-card flex flex-col bg-[#ffffff] card-shadow rounded-2xl p-3 text-left hover:bg-[#f7f3ee] transition-all active:scale-[0.98] group" data-variant="All Wild">
-          <div class="aspect-square rounded-xl overflow-hidden bg-white mb-2 relative">
-            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe1lxQdvTx2E5wnbychpyGa2a9ZnS5k0L9kumlHKrEbVCH7Kt82tMrOFGivghr_2NHHmMPHcZNIvhfnedQq-jmwkaVtjvOTFewNc1Q0I8dcmDDSASDlC8I0mLTFMrFVeZo7Y4muMPafXigNzdv009v5rUKQ8fXZQEh4WLoTtju6ehvPEKuDsiyRr5akHWE5WOF9Xd_O3JUgaHarvN8uhSMfvvRHsB47MKA1rSi6uN4bGxL7AuXQV1phfwXPjijrHrCanSKGMKq6Hw" alt="Uno All Wild" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-[#1c1b19] text-sm group-hover:text-[#d02b2b] transition-colors">Uno All Wild</h3>
-          <span class="text-[10px] text-[#5b403d] font-medium mt-0.5">Chaos Mode</span>
-        </button>
-
-        <!-- UNO Attack -->
-        <button class="variant-card flex flex-col bg-[#ffffff] card-shadow rounded-2xl p-3 text-left hover:bg-[#f7f3ee] transition-all active:scale-[0.98] group" data-variant="Attack">
-          <div class="aspect-square rounded-xl overflow-hidden bg-white mb-2 relative">
-            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcC_z0bkfLCGd-0Xr13v-L3oB4ixGgWkH3HAZEu--LtqeWoa_rEDogXoaIFpPKHnT08rKr9wif1FjFfCU28nM2rObkxugN3TuZfPzRatgW0L4trd23AkxDyDeblUdk7js8sFzv0uJtwDOqyZqsfY2SoXHiF208eVaqdYHeivZScsdzRAwa0OxK-rWDfNeSqA7BBWdgtT4Bp7nFhmoPYaOp6ZzGU4W7UziNuyzMUo8spHb4KV2b8k_WB7EUSKwKN8B8RkquD-4Nt0s" alt="Uno Attack" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-[#1c1b19] text-sm group-hover:text-[#d02b2b] transition-colors">Uno Attack</h3>
-          <span class="text-[10px] text-[#5b403d] font-medium mt-0.5">Random Launcher</span>
-        </button>
-
-        <!-- UNO Flex -->
-        <button class="variant-card flex flex-col bg-[#ffffff] card-shadow rounded-2xl p-3 text-left hover:bg-[#f7f3ee] transition-all active:scale-[0.98] group" data-variant="Flex">
-          <div class="aspect-square rounded-xl overflow-hidden bg-white mb-2 relative">
-            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Af1Nu0HGR39JvETp37w_K94nc8j0w8RrT9QWETBWYAOEi_1hTSFqss-PfGirp3nuDGSLV170-3dc1VtmU7KZ5TeKVt0WfdVbUiQ7YZHIXJtICYlPivcGl_Xruex4kNfG5Lh6GOw-5wum0PT6gjxJbPNahyWrKyT6cZ1K5UoZBdI6uXsl4mM26oLn8iC9L0SU0Kr8yYruWeIk_G6EQoMSJSlq-t2V-OBequgJYiQKmQrewwSxoVVUUfJExrphFCgEM2wEZImylF8" alt="Uno Flex" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-[#1c1b19] text-sm group-hover:text-[#d02b2b] transition-colors">Uno Flex</h3>
-          <span class="text-[10px] text-[#5b403d] font-medium mt-0.5">Strategic Power Cards</span>
-        </button>
-
-      </section>
-
-      <!-- Rule Scanner Banner -->
-      <div class="mt-6 relative rounded-3xl overflow-hidden bg-[#d02b2b] text-white p-6 shadow-xl flex flex-col items-center text-center">
-        <div class="card-grain opacity-20"></div>
-        <div class="relative z-10">
-          <h4 class="font-headline text-xl font-bold mb-1">Rule Scanner</h4>
-          <p class="text-xs text-white/90 mb-5 max-w-xs leading-relaxed">Not sure what a card does? Point your camera to identify any card instantly.</p>
-          <button id="openScannerBannerBtn" class="bg-white text-[#d02b2b] px-6 py-2.5 rounded-full font-bold text-xs hover:bg-[#ffffff]/90 transition-all active:scale-95 flex items-center gap-2 mx-auto shadow-md">
-            <span class="material-symbols-outlined text-base">camera_alt</span> OPEN SCANNER
-          </button>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- NavigationDrawer -->
-    <div class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity backdrop-blur-sm" id="drawer">
-      <div class="h-full w-72 bg-[#fdf9f3] paper-texture shadow-2xl flex flex-col py-6 border-r border-[#e4beb9]">
-        <div class="px-6 mb-6 flex justify-between items-center">
-          <div class="flex items-center gap-2">
-            <h2 class="font-headline text-xl font-black text-[#d02b2b] uppercase tracking-tighter">Menu</h2>
-          </div>
-          <button id="closeDrawerBtn" class="p-1.5 rounded-full hover:bg-[#f2ede8] text-[#5b403d]">
-            <span class="material-symbols-outlined text-lg">close</span>
-          </button>
-        </div>
-        
-        <nav class="flex flex-col gap-1 px-3">
-          <a class="drawer-link bg-[#d02b2b] text-white rounded-xl px-4 py-3 flex items-center gap-4 shadow-sm" href="javascript:void(0)" data-variant="Classic">
-            <span class="material-symbols-outlined text-lg">style</span>
-            <span class="font-bold text-sm">Classic Uno</span>
-          </a>
-          <a class="drawer-link text-[#5b403d] hover:bg-[#f2ede8] rounded-xl px-4 py-3 flex items-center gap-4 transition-all" href="javascript:void(0)" data-variant="No Mercy">
-            <span class="material-symbols-outlined text-lg">warning</span>
-            <span class="font-medium text-sm">Show 'Em No Mercy</span>
-          </a>
-          <a class="drawer-link text-[#5b403d] hover:bg-[#f2ede8] rounded-xl px-4 py-3 flex items-center gap-4 transition-all" href="javascript:void(0)" data-variant="Flip">
-            <span class="material-symbols-outlined text-lg">swap_horizontal_circle</span>
-            <span class="font-medium text-sm">Uno Flip!</span>
-          </a>
-          <a class="drawer-link text-[#5b403d] hover:bg-[#f2ede8] rounded-xl px-4 py-3 flex items-center gap-4 transition-all" href="javascript:void(0)" data-variant="All Wild">
-            <span class="material-symbols-outlined text-lg">casino</span>
-            <span class="font-medium text-sm">Uno All Wild</span>
-          </a>
-        </nav>
+      <div class="progress-text">
+        <b id="progress-line">0 of 25 collected</b>
+        <p id="progress-sub">Your shelf is waiting for its first card.</p>
       </div>
     </div>
 
-    <!-- BottomNavBar -->
-    <nav class="fixed bottom-0 left-0 w-full z-50 bg-[#fdf9f3]/95 backdrop-blur-md border-t border-[#e4beb9] px-4 pt-2 pb-4">
-      <div class="max-w-lg mx-auto grid grid-cols-5 items-center text-center">
-        <!-- Item 1: Home -->
-        <button class="nav-tab active flex flex-col items-center justify-center text-[#d02b2b] transition-transform active:scale-95">
-          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">home</span>
-          <span class="text-[9px] font-bold mt-0.5 uppercase tracking-tighter">Home</span>
-        </button>
-        
-        <!-- Item 2: Referee -->
-        <button id="navRulesBtn" class="nav-tab flex flex-col items-center justify-center text-[#5b403d] hover:text-[#d02b2b] transition-all active:scale-95">
-          <span class="material-symbols-outlined text-2xl">menu_book</span>
-          <span class="text-[9px] font-bold mt-0.5 uppercase tracking-tighter">Referee</span>
-        </button>
+    <div class="stats-row">
+      <div class="stat"><b id="stat-owned">0</b><span>Owned</span></div>
+      <div class="stat"><b id="stat-wishlist">0</b><span>Wishlist</span></div>
+      <div class="stat"><b id="stat-pct">0%</b><span>Complete</span></div>
+    </div>
+    <p class="tag-line" id="tag-line"></p>
 
-        <!-- Item 3: Center Floating Camera Scanner Button -->
-        <div class="flex justify-center items-center relative -top-4">
-          <button id="floatingScanBtn" class="w-14 h-14 bg-[#d02b2b] text-white rounded-full flex items-center justify-center shadow-xl border-4 border-[#fdf9f3] active:scale-90 transition-all hover:scale-105" title="Scan Card">
-            <span class="material-symbols-outlined text-2xl">qr_code_scanner</span>
-          </button>
-        </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="search" placeholder="Search versions…" aria-label="Search versions" autocomplete="off">
+    </div>
 
-        <!-- Item 4: Search -->
-        <button id="navSearchBtn" class="nav-tab flex flex-col items-center justify-center text-[#5b403d] hover:text-[#d02b2b] transition-all active:scale-95">
-          <span class="material-symbols-outlined text-2xl">search</span>
-          <span class="text-[9px] font-bold mt-0.5 uppercase tracking-tighter">Search</span>
-        </button>
+    <div class="chips" id="chips" role="group" aria-label="Filter">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="owned">Owned</button>
+      <button class="chip" data-filter="missing">Missing</button>
+      <button class="chip" data-filter="wishlist">Wishlist</button>
+    </div>
 
-        <!-- Item 5: Library -->
-        <button id="navLibraryBtn" class="nav-tab flex flex-col items-center justify-center text-[#5b403d] hover:text-[#d02b2b] transition-all active:scale-95">
-          <span class="material-symbols-outlined text-2xl">style</span>
-          <span class="text-[9px] font-bold mt-0.5 uppercase tracking-tighter">Library</span>
-        </button>
+    <ul class="shelf" id="shelf"></ul>
+    <p class="empty-state" id="shelf-empty" hidden>Nothing matches that search.</p>
+  </section>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="panel" id="panel-guide" aria-label="Guide">
+    <div id="guide-list-view">
+      <h2>Version guide</h2>
+      <p class="lede">What makes each version different — from the official rulebooks.</p>
+      <ul class="guide-list" id="guide-list"></ul>
+    </div>
+    <div id="guide-detail-view" class="detail" hidden>
+      <button class="back-btn" id="guide-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        All versions
+      </button>
+      <div id="guide-detail"></div>
+    </div>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section class="panel" id="panel-chat" aria-label="Rules chat">
+    <h2>Rules chat</h2>
+    <p class="lede">Ask about a version and get an answer from its rulebook.</p>
+    <div class="chat-pick">
+      <label for="chat-version">Asking about</label>
+      <select id="chat-version"></select>
+    </div>
+    <p class="chat-note">Answers come from the rulebook for this version.</p>
+    <div class="messages" id="messages"></div>
+    <form class="chat-form" id="chat-form">
+      <textarea id="chat-input" rows="1" placeholder="e.g. Can you stack Draw Twos in UNO Flip?" aria-label="Your question"></textarea>
+      <button class="send-btn" type="submit" id="chat-send" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ============ SCAN ============ -->
+  <section class="panel" id="panel-scan" aria-label="Card scan">
+    <h2>Card scan</h2>
+    <p class="lede">Point your camera at a UNO card and find out what it does — and which of your 25 versions include it.</p>
+
+    <div class="scan-frame" id="scan-frame">
+      <div class="placeholder" id="scan-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        <span>Camera off. Start it below, or upload a photo instead.</span>
       </div>
-    </nav>
+      <video id="scan-video" playsinline muted hidden></video>
+      <div class="frame-guide" id="frame-guide" hidden><i></i><i></i><i></i><i></i></div>
+      <img id="scan-preview" alt="Captured UNO card" hidden>
+    </div>
+
+    <div class="scan-actions">
+      <button class="icon-btn" id="scan-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        Start camera
+      </button>
+      <button class="icon-btn primary" id="scan-capture" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        Take photo
+      </button>
+      <button class="icon-btn" id="scan-upload-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+        Upload photo
+      </button>
+      <input type="file" id="scan-file" accept="image/*" hidden>
+    </div>
+
+    <div class="scan-actions" id="scan-confirm" hidden>
+      <button class="icon-btn primary" id="scan-send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Scan this card
+      </button>
+      <button class="icon-btn" id="scan-retake">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Retake
+      </button>
+    </div>
+
+    <div id="scan-status"></div>
+    <div class="scan-result" id="scan-result"></div>
+    <p class="privacy-note">Your photo is sent to the AI to read the card. It is not stored anywhere, and it never leaves the scan.</p>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabbar-inner">
+    <button class="tab-btn active" data-tab="collection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+      Collection
+    </button>
+    <button class="tab-btn" data-tab="guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Guide
+    </button>
+    <button class="tab-btn" data-tab="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      Rules chat
+    </button>
+    <button class="tab-btn" data-tab="scan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      Scan
+    </button>
   </div>
+</nav>
 
-  <!-- ================================================================= -->
-  <!-- VIEW 2: CHAT VIEW -->
-  <!-- ================================================================= -->
-  <div id="chatView" class="hidden flex-col h-screen overflow-hidden bg-[#fdf9f3]">
-    
-    <!-- Top Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-[#fdf9f3]/95 backdrop-blur-md border-b border-[#e4beb9]">
-      <div class="flex items-center gap-2.5">
-        <button id="backToHomeBtn" class="p-2 -ml-2 rounded-full hover:bg-[#f2ede8] text-[#1c1b19] active:scale-95">
-          <span class="material-symbols-outlined text-xl">arrow_back</span>
-        </button>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="font-headline text-base font-bold text-[#1c1b19]" id="activeVariantTitle">Uno Flip!</span>
-            <span class="w-1.5 h-1.5 bg-[#d02b2b] rounded-full"></span>
-          </div>
-          <span class="font-mono text-[9px] uppercase tracking-widest text-[#5b403d]">Official Referee Engine</span>
-        </div>
-      </div>
-      
-      <div class="flex items-center gap-2">
-        <!-- Variant Selector Dropdown -->
-        <div class="relative">
-          <button id="variantSelectorDropdownBtn" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#f2ede8] border border-[#e4beb9] text-[#1c1b19] text-xs font-semibold">
-            <span id="variantDropdownLabel">Rules</span>
-            <span class="material-symbols-outlined text-base">expand_more</span>
-          </button>
-          <div id="variantDropdownMenu" class="hidden absolute right-0 mt-2 w-48 bg-[#ffffff] border border-[#e4beb9] rounded-xl shadow-xl z-50 py-2">
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="Classic">Classic Uno</button>
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="Flip">Uno Flip!</button>
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="No Mercy">Show 'Em No Mercy</button>
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="All Wild">Uno All Wild</button>
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="Attack">Uno Attack</button>
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="Flex">Uno Flex</button>
-            <button class="dropdown-item w-full text-left px-4 py-2 text-xs text-[#1c1b19] hover:bg-[#f2ede8] font-medium" data-variant="Express">Uno Express</button>
-          </div>
-        </div>
-
-        <button id="chatScannerBtn" class="p-2 rounded-full hover:bg-[#f2ede8] text-[#d02b2b] transition-colors" title="Scan Card">
-          <span class="material-symbols-outlined text-xl">camera_alt</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main class="flex-1 mt-16 pb-28 overflow-y-auto hide-scrollbar flex flex-col">
-      
-      <!-- Quick Action Chips Scroll -->
-      <div class="sticky top-0 bg-[#fdf9f3]/95 backdrop-blur-md z-40 py-2.5 px-4 border-b border-[#e4beb9]">
-        <div class="flex gap-2 overflow-x-auto hide-scrollbar" id="quickPillsContainer">
-          <!-- Dynamically inserted question chips -->
-        </div>
-      </div>
-
-      <!-- Telemetry Status Line -->
-      <div class="px-4 pt-3 pb-1 max-w-lg mx-auto w-full">
-        <div class="bg-[#ffffff] border border-[#e4beb9] rounded-xl p-2 text-xs flex items-center justify-between text-[#5b403d] shadow-sm">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span class="font-semibold text-[#1c1b19] text-[11px]" id="telemetryStatusText">Agent Pipeline Ready</span>
-          </div>
-          <span class="font-mono text-[10px]" id="telemetryScoreText">RAG Confidence: --</span>
-        </div>
-      </div>
-
-      <!-- Message Stream -->
-      <div class="flex flex-col gap-5 p-4 max-w-lg mx-auto w-full" id="chatMessageList">
-        
-        <!-- Initial Welcome AI Message -->
-        <div class="flex flex-col items-start gap-1.5">
-          <div class="flex items-center gap-2 mb-0.5">
-            <span class="font-mono text-[11px] text-[#d02b2b] font-bold uppercase tracking-wider">UNO AI REFEREE</span>
-            <span class="text-[10px] text-[#5b403d]/60">Official</span>
-          </div>
-          <div class="referee-message-accent pl-3.5 max-w-[95%]">
-            <p class="font-body text-sm text-[#1c1b19] leading-relaxed mb-2">
-              Welcome! Session initialized for <strong class="text-[#d02b2b] font-bold" id="initialSessionVariantLabel">Uno Flip!</strong>. Ask any rule dispute or scan a card with the camera scanner.
-            </p>
-            <div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#ffffff] rounded-full border border-[#e4beb9] inline-flex">
-              <span class="material-symbols-outlined text-[13px] text-[#5b403d]">verified</span>
-              <span class="font-mono text-[10px] text-[#5b403d]">Mattel Authorized Rules</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </main>
-
-    <!-- Floating Chat Input Area -->
-    <footer class="fixed bottom-0 left-0 w-full p-4 bg-gradient-to-t from-[#fdf9f3] via-[#fdf9f3] to-transparent pointer-events-none">
-      <div class="max-w-lg mx-auto w-full pointer-events-auto pb-2">
-        <form id="chatForm" class="relative flex items-center bg-[#ffffff] border border-[#e4beb9] rounded-full shadow-lg p-1 focus-within:ring-2 focus-within:ring-[#d02b2b]/30">
-          <input 
-            type="text" 
-            id="chatInput" 
-            placeholder="Ask UNO AI a rule question..." 
-            class="flex-1 bg-transparent border-none focus:ring-0 text-xs px-3.5 py-2 text-[#1c1b19] placeholder:text-[#5b403d]/40 outline-none"
-            autocomplete="off"
-            required
-          >
-          <button type="button" id="inputScanBtn" class="p-1.5 text-[#5b403d] hover:text-[#d02b2b] transition-colors" title="Scan card">
-            <span class="material-symbols-outlined text-lg">photo_camera</span>
-          </button>
-          <button type="submit" id="sendBtn" class="w-9 h-9 flex items-center justify-center bg-[#d02b2b] text-white rounded-full shadow-md hover:brightness-110 active:scale-95 ml-1">
-            <span class="material-symbols-outlined text-sm">send</span>
-          </button>
-        </form>
-      </div>
-    </footer>
-
-  </div>
-
-  <!-- ================================================================= -->
-  <!-- VIEW 3: CAMERA CARD RULE SCANNER MODAL -->
-  <!-- ================================================================= -->
-  <div id="scannerModal" class="fixed inset-0 z-[100] hidden bg-black/90 flex-col items-center justify-between text-white backdrop-blur-md">
-    
-    <!-- Top Scanner Bar -->
-    <div class="w-full flex items-center justify-between px-5 py-3.5 bg-gradient-to-b from-black/80 to-transparent z-30">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-[#d02b2b] animate-pulse text-lg">linked_camera</span>
-        <h3 class="font-headline font-bold text-sm uppercase tracking-wider">UNO Lens Scanner</h3>
-      </div>
-      
-      <div class="flex items-center gap-2">
-        <button id="toggleFlashBtn" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white" title="Toggle Flash">
-          <span class="material-symbols-outlined text-lg">flash_on</span>
-        </button>
-        <button id="switchCameraBtn" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white" title="Switch Camera">
-          <span class="material-symbols-outlined text-lg">flip_camera_ios</span>
-        </button>
-        <button id="closeScannerBtn" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white" title="Close Scanner">
-          <span class="material-symbols-outlined text-lg">close</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Live Camera Viewport -->
-    <div class="relative w-full max-w-sm aspect-[3/4] my-auto overflow-hidden rounded-2xl border border-white/20 shadow-2xl bg-slate-900 flex items-center justify-center">
-      
-      <video id="scannerVideo" autoplay playsinline class="w-full h-full object-cover"></video>
-      <canvas id="scannerCanvas" class="hidden"></canvas>
-
-      <!-- Target Frame Overlay -->
-      <div class="absolute inset-6 border-2 border-dashed border-white/40 rounded-xl pointer-events-none flex flex-col justify-between p-3">
-        <div class="scanner-laser-line"></div>
-        
-        <div class="scanner-corner scanner-corner-tl"></div>
-        <div class="scanner-corner scanner-corner-tr"></div>
-        <div class="scanner-corner scanner-corner-bl"></div>
-        <div class="scanner-corner scanner-corner-br"></div>
-
-        <div class="mt-auto text-center bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono text-white mx-auto border border-white/10">
-          Align UNO Card inside frame
-        </div>
-      </div>
-
-      <!-- No Camera Fallback Box -->
-      <div id="cameraErrorBox" class="hidden absolute inset-0 bg-slate-900/95 flex-col items-center justify-center p-5 text-center z-40">
-        <span class="material-symbols-outlined text-4xl text-[#d02b2b] mb-2">no_photography</span>
-        <h4 class="font-bold text-sm mb-1">Camera Unavailable</h4>
-        <p class="text-xs text-white/70 mb-3 max-w-xs">Upload a photo of the card below.</p>
-        <label for="fallbackFileInput" class="bg-[#d02b2b] text-white px-4 py-2 rounded-full font-bold text-xs cursor-pointer shadow-lg active:scale-95 flex items-center gap-2">
-          <span class="material-symbols-outlined text-sm">upload_file</span> Upload Photo
-        </label>
-        <input type="file" id="fallbackFileInput" accept="image/*" class="hidden">
-      </div>
-
-    </div>
-
-    <!-- Scanner Controls & Result Drawer -->
-    <div class="w-full max-w-sm px-5 pb-6 pt-2 bg-gradient-to-t from-black via-black/80 to-transparent flex flex-col items-center z-30">
-      
-      <!-- Instant Result Box -->
-      <div id="scannerResultDrawer" class="hidden w-full mb-3 bg-[#fdf9f3] text-[#1c1b19] rounded-xl p-4 border border-[#e4beb9] shadow-2xl flex-col gap-2 animate-fadeIn">
-        <div class="flex justify-between items-start border-b border-[#e4beb9] pb-2">
-          <div>
-            <span class="text-[9px] font-mono uppercase tracking-widest text-[#d02b2b] font-bold" id="scannedCardVariantLabel">UNO CLASSIC</span>
-            <h4 class="font-headline text-base font-extrabold text-[#1c1b19]" id="scannedCardTitle">Wild Draw 4 Card</h4>
-          </div>
-          <span class="bg-emerald-500/15 text-emerald-700 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border border-emerald-500/30">Verified</span>
-        </div>
-
-        <div class="text-xs text-[#1c1b19] leading-relaxed" id="scannedCardRuleText">
-          Loading ruling details...
-        </div>
-
-        <div class="flex gap-2 mt-1">
-          <button id="askFollowUpBtn" class="flex-1 bg-[#d02b2b] text-white py-2 rounded-lg text-xs font-bold active:scale-95 transition-all flex items-center justify-center gap-1">
-            <span class="material-symbols-outlined text-sm">forum</span> Ask AI Follow-up
-          </button>
-          <button id="rescanCardBtn" class="px-3 bg-[#f2ede8] border border-[#e4beb9] text-[#1c1b19] py-2 rounded-lg text-xs font-semibold active:scale-95 transition-all">
-            Scan Next
-          </button>
-        </div>
-      </div>
-
-      <!-- Action Row -->
-      <div class="flex items-center gap-5" id="scannerActionControls">
-        <label for="scannerFileInput" class="p-2.5 rounded-full bg-white/10 text-white cursor-pointer" title="Upload Photo">
-          <span class="material-symbols-outlined text-xl">file_upload</span>
-        </label>
-        <input type="file" id="scannerFileInput" accept="image/*" class="hidden">
-
-        <button id="captureCardBtn" class="w-14 h-14 rounded-full bg-[#d02b2b] border-2 border-white flex items-center justify-center text-white shadow-xl active:scale-90 transition-all">
-          <span class="material-symbols-outlined text-2xl">photo_camera</span>
-        </button>
-
-        <button id="quickCardPresetBtn" class="p-2.5 rounded-full bg-white/10 text-white" title="Quick Select Card">
-          <span class="material-symbols-outlined text-xl">style</span>
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
-  <script src="/app.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>

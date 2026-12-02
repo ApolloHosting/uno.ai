@@ -1,0 +1,420 @@
+{
+  "versions": [
+    {
+      "id": "uno-classic",
+      "name": "UNO",
+      "year": 1971,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "108 cards",
+      "tags": ["cards"],
+      "difference": "This is the original game everything else is compared against. One 108-card deck in four colors (red, yellow, green, blue) with number cards and just five special card types. No stacking, no hand-swapping, no double-sided cards — the house rules people argue about (stacking Draw 2s, drawing until you can play) are explicitly NOT in the official rules.",
+      "rulebook": "The deck has 108 cards: 76 number cards (0–9 in each color, one 0 and two of each 1–9 per color), 8 Skip, 8 Reverse, 8 Draw Two, 4 Wild and 4 Wild Draw Four. Each player draws a card to pick the dealer (highest number deals; action cards count as zero), then the dealer deals 7 cards to each player. The rest form the draw pile; the top card is flipped to start the discard pile. On your turn, play one card matching the top discard by color, number or symbol, or play a Wild. If you cannot play, draw one card — if it is playable you may play it immediately. Skip makes the next player lose a turn; Reverse flips the direction of play; Draw Two makes the next player draw 2 and lose a turn; Wild lets you name the new color; Wild Draw Four also makes the next player draw 4, but you may only play it if you hold no card matching the current color. The player hit by a Wild Draw Four may challenge: if you played it illegally you draw the 4 instead; if it was legal, the challenger draws 6. When you play your second-to-last card you must shout 'UNO!' — if another player catches you before the next turn starts, you draw 2. If the draw pile runs out, reshuffle the discard pile (minus the top card). The round ends when a player plays their last card; that player scores points for the cards left in opponents' hands (number cards face value, action cards 20, Wilds 50). The first player to reach 500 points wins the game.",
+      "sources": [
+        "https://officialgamerules.org/game-rules/uno/",
+        "https://homebasepaperco.com/ideas/uno-rules/",
+        "https://justwebworld.com/uno-rules/"
+      ]
+    },
+    {
+      "id": "uno-flip",
+      "name": "UNO Flip!",
+      "year": 2019,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "112 double-sided cards",
+      "tags": ["cards"],
+      "difference": "Every card is double-sided: a gentle 'Light Side' and a punishing 'Dark Side' with different colors (pink, teal, orange, purple) and much harsher penalties. A Flip card turns the whole game over — discard pile, draw pile and every player's hand — so the game constantly swings between the two sides. There are no zero cards; numbers run 1–9.",
+      "rulebook": "The deck has 112 double-sided cards. Light Side (white border): 72 number cards 1–9 in blue, green, red and yellow, plus 8 Draw One, 8 Reverse, 8 Skip, 8 Flip, 4 Wild and 4 Wild Draw Two. Dark Side (black border): 72 number cards 1–9 in pink, teal, orange and purple, plus 8 Draw Five, 8 Reverse, 8 Skip Everyone, 8 Flip, 4 Wild and 4 Wild Draw Color. Sort the deck so all Light Sides face one way, deal 7 cards to each player (held Light Side toward you), place the rest Light Side face down as the draw pile, and flip the top card to start the discard pile. The player left of the dealer starts. On your turn, match the top discard by number, color or symbol, or play a Wild; if you cannot play, draw one card. Light Side actions: Draw One (next player draws 1 and loses a turn), Reverse, Skip, Wild (choose the color), Wild Draw Two (next player draws 2, loses a turn). Dark Side actions: Draw Five (next player draws 5, loses a turn), Reverse, Skip Everyone (all other players lose a turn), Wild, Wild Draw Color (next player keeps drawing until they draw a card of the color you name, then loses a turn). The Flip card flips the discard pile (the played card goes to the bottom), then the draw pile, then every hand — play continues on the other side until another Flip card is played. When you have one card left, shout 'UNO!' or draw 2 if caught. The round ends when a player empties their hand; they score the cards left in opponents' hands, with points counted according to which side the game ended on. First player to 500 points wins.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/GDR44-English.pdf",
+        "https://manuals.plus/m/fdb2306e6fc1f812c0ba7eda48d3041c16afcd5efb264e971304e3dd635cbe87",
+        "https://findtherules.com/games/uno-flip"
+      ]
+    },
+    {
+      "id": "uno-no-mercy",
+      "name": "UNO Show 'Em No Mercy",
+      "year": 2023,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "168 cards",
+      "tags": ["cards", "party"],
+      "difference": "The meanest UNO Mattel has ever printed — it takes the house rules everyone already played and makes them official. Stacking is legal, you draw until you can play, 7s force a hand swap, 0s force everyone to pass their hand, and any player who reaches 25 cards is knocked out of the game entirely. There are also two ways to win: empty your hand, or be the last player standing.",
+      "rulebook": "The deck has 168 cards. Deal 7 cards to each player; the rest form the draw pile, and the top card is flipped to start the discard pile (if it is an action card, ignore it and flip the next one). Play matches the top discard by color, number or symbol, exactly like classic UNO. If you cannot play, you MUST keep drawing from the draw pile until you draw a card you can play, then play it. Special cards: Draw Two (next player draws 2, loses a turn), Draw Four — a colored card here, not a Wild (next player draws 4, loses a turn), Discard All (discard every card in your hand matching the color of the Discard All card), Skip (next player loses a turn), Skip Everyone (all other players lose a turn, you take another turn), Reverse (direction flips; with two players it acts as a Skip), Wild Reverse Draw Four (reverse direction, then the next player in the new direction draws 4 and loses a turn — with two players it skips your opponent and makes YOU draw 4), Wild Draw Six (next player draws 6, loses a turn), Wild Draw Ten (next player draws 10, loses a turn), Wild Color Roulette (the next player picks a color, then flips cards from the draw pile until they flip that color — they take all the flipped cards and lose their turn). Four special rules: Stacking — if a Draw card (+2, +4, +6, +10) is played on you, you may play a Draw card of equal or higher value and add its penalty to the total, passing it on until someone cannot answer and takes the whole pile. Mercy — any player who ever holds 25 or more cards is out of the game; their hand is set aside until a reshuffle is needed. 7's Swap — playing a 7 forces you to swap your entire hand with a player of your choice. 0's Pass — playing a 0 makes ALL players pass their hand to the next player in the current direction. Shout 'UNO!' at one card left or draw 2 if caught. A player wins by emptying their hand or by being the only player left after everyone else is eliminated by the Mercy rule. Optional scoring: the round winner scores opponents' remaining cards and the first to 1,000 points wins.",
+      "sources": [
+        "https://findtherules.com/games/uno-no-mercy",
+        "https://www.galaxus.ch/Files/7/7/0/5/5/1/1/9/REF_GMS_HWV18_UNO_NoMercy_ins_REV_5LS.pdf",
+        "https://officialgamerules.org/game-rules/uno-show-em-no-mercy/"
+      ]
+    },
+    {
+      "id": "uno-flex",
+      "name": "UNO Flex!",
+      "year": 2023,
+      "players": "2–8",
+      "age": "7+",
+      "cards": "112 cards",
+      "tags": ["cards"],
+      "difference": "The deck has three card types — Classic, Flex and Power. Flex cards are two-sided: a normal side and a stronger 'flex' side with a different color or effect, so a card that does not match can suddenly match. Whether you are allowed to use the flex side depends on your personal Power Card, which flips between green (flex allowed) and red (flex blocked). Cards also carry small triangle notches (1 = yellow, 2 = green, 3 = blue, 4 = red) so color-blind players can identify colors.",
+      "rulebook": "The deck has 112 cards, including 8 Power Cards. Separate the Power Cards and give one to each player, starting on the green (check-mark) side; leftover Power Cards are set aside. Choose a dealer, shuffle the rest, deal 7 cards to each player, form a face-down draw pile and flip the top card to start the discard pile (ignore it and flip another if it is an action card). The player left of the dealer starts. On your turn, play one card matching the top discard by color, number or symbol, or draw one card from the draw pile (if playable, you may play it immediately). You may also choose to draw even if you have a playable card. Classic cards work like classic UNO: Draw Two, Reverse, Skip, Wild, Wild All Flip (all players flip their Power Card; it is also a Wild, so you choose the color). Flex cards have a regular side and a flex side. You may only play the flex side if your Power Card is on green; playing a flex side flips your Power Card to red, blocking further flex plays until something flips it back. When a Flex card is played on its flex side, the next players must match the card's regular side, not the flex side. Flex Draw Two: regular side is a normal Draw Two; flex side makes every other player draw 1 card (the next player does not lose their turn). Flex Reverse: regular side reverses direction; flex side reverses direction and skips the first player in the new direction. Flex Skip: regular side skips the next player; flex side is a stronger skip. Flex Wild All Draw: regular side is a normal Wild; flex side makes every other player draw 2 cards. Flex Wild Target Draw 2: regular side is a normal Wild; flex side lets you pick one player to draw 2 cards. Shout 'UNO!' at one card left or draw 2 if caught. If the draw pile runs out, reshuffle the discard pile. The first player to play their last card wins the round — there is no points race in this version; shuffle and play again.",
+      "notes": "The Flex Skip flex-side effect is described only as a 'stronger skip' in the sources — the exact effect is unconfirmed, so the chatbot should not state a specific number for it.",
+      "sources": [
+        "https://service.mattel.com//instruction_sheets/HMY99-Eng.pdf",
+        "https://manuals.plus/m/9a127c76a67e94e9f7c7d3c5b025e6ab8e703b906c9d8c0c8ff47ecf3c5e72e1",
+        "https://www.unorules.com/uno-flex-rules/"
+      ]
+    },
+    {
+      "id": "uno-all-wild",
+      "name": "UNO All Wild",
+      "year": 2022,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "112 cards",
+      "tags": ["cards"],
+      "difference": "Every single card in the deck is a Wild card — there are no numbers and no colors to match, so any card can be played at any time. The entire game is about the Wild action cards: skips, draws, reverses and a forced hand swap. It plays much faster and more chaotically than classic UNO because nobody ever gets stuck unable to play.",
+      "rulebook": "The deck has 112 cards, all of them Wild cards. Deal 7 cards to each player; the rest form the draw pile and the top card is flipped to start the discard pile (if it is a Wild action card, ignore the action). The player left of the dealer starts. On your turn, simply play any one card from your hand onto the discard pile — no matching is needed — then resolve its action if it has one. The Wild action cards are: Wild (no action; you may call out a color if you like, but it changes nothing), Wild Reverse (direction of play reverses), Wild Skip (next player loses a turn), Wild Skip Two (the next two players lose their turns), Wild Draw Two (next player draws 2 and loses a turn), Wild Targeted Draw Two (choose ANY player to draw 2 cards; that player does not lose their turn), Wild Draw Four (next player draws 4 and loses a turn — unlike classic UNO there is no restriction on when you may play it), and Wild Forced Swap (you MUST choose another player and exchange your entire hand with theirs; if either player ends up with one card, they must shout 'UNO!'). If you cannot or choose not to play a card, draw one from the draw pile; if it can be played you may play it immediately. Shout 'UNO!' when you have one card left or draw 2 if caught before the next player's turn. The first player to play their last card wins the round.",
+      "sources": [
+        "https://manuals.plus/asin/B09MSB4X2G",
+        "https://unoallwild.com/",
+        "https://officialgamerules.org/game-rules/uno-all-wild-rules/"
+      ]
+    },
+    {
+      "id": "uno-remix",
+      "name": "UNO Remix",
+      "year": 2021,
+      "players": "3–6",
+      "age": "7+",
+      "cards": "112 cards (56 game + 56 Remix)",
+      "tags": ["cards", "legacy"],
+      "difference": "A 'legacy-style' UNO: the deck permanently changes as you play. Before every round each player takes a blank Remix card, writes a player's name on it with a permanent marker, and shuffles it into the deck — so cards like 'Skip to Jeff' or 'Draw 4, Maria' target real people at the table. Some Remix cards are single-use and must be ripped to shreds after use. Over many rounds the group builds a one-of-a-kind deck that belongs to them.",
+      "rulebook": "The box contains 56 game cards, 56 Remix cards (kept in a separate box, NEVER shuffled at the start), a sticker sheet and a scoresheet. Before the first round, write each player's name on the scoresheet on the back of the instruction booklet. Take as many cards from the front of the unshuffled Remix deck as there are players and lay them face up; starting with the youngest player, each player in turn picks one and customizes it by writing on it, then all customized Remix cards are added to the game deck. Choose a dealer, shuffle, deal 7 cards to each player, form a draw pile and flip the top card to start the discard pile. Play is classic UNO: match the top discard by color, number or symbol, or play a Wild; if you cannot play, draw one card (playable immediately if it matches). Game-card actions are Reverse, Skip, Wild and Plus — a Plus card makes the next player draw as many cards as the tally marks shown on it. Remix cards include: Wild (write your name — you choose the color when played), Skip-To (write a name — play jumps to that player), Shield (write your name — blocks penalty cards played on you), Draw 2 (write an opponent's name — they draw extra cards), Wild Draw 4 (write an opponent's name), Giving card (write a name — that player receives a card), Add a Mark (add tally marks to a Plus card in the deck), and Add a Name (add a second name to a Draw 2 or Wild Draw 4). Black Remix cards with a garbage-can icon are used once and then ripped up. Shout 'UNO!' at one card left or draw 2 if caught. The first player to empty their hand wins the round and takes the lowest-numbered star sticker from the sticker sheet, placing it next to their name on the scoresheet. Before each new round, more Remix cards are added the same way (the previous round's winner picks first and deals). When only enough unshuffled Remix cards remain for one more round, that is the final round; the player with the most stickers is crowned overall champion (crown sticker) and the player with the fewest gets the jester sticker.",
+      "sources": [
+        "https://service.mattel.com//instruction_sheets/HBF06-4L.pdf",
+        "https://www.geekyhobbies.com/how-to-play-uno-remix-card-game-rules-and-instructions/",
+        "https://ttpm.com/products/uno-remix/"
+      ]
+    },
+    {
+      "id": "uno-teams",
+      "name": "UNO Teams!",
+      "year": 2024,
+      "players": "4–8",
+      "age": "7+",
+      "cards": "112 cards",
+      "tags": ["cards", "team"],
+      "difference": "UNO as a partnership game: you play in teams of two, sitting across from each other, and a team only wins when BOTH partners have emptied their hands — if your partner goes out first, they take half your remaining cards and keep playing. Teammates may talk strategy but may never hint at what cards they hold, and new cards (Wild Team Play, Wild Team Draw Four, pass-symbol number cards) let partners feed each other cards.",
+      "rulebook": "The deck has 112 cards in the four classic colors. Players pair up into teams of two and sit across from each other. Deal 7 cards to each player; the rest form the draw pile and the top card is flipped to start the discard pile (ignore it and flip another if it is an action card). Before play starts, every player passes one card face down to their partner — pass a card you think they can use. The player left of the dealer starts, clockwise. On your turn, play one card matching the top discard by color, number or symbol, or draw one card (playable immediately if it matches); you may also choose to draw even if you have a playable card. Classic actions work as usual: Draw Two (next player draws 2, loses a turn), Reverse, Skip, Wild (choose the color), Wild Draw Four (next player draws 4, loses a turn; only playable when you hold no card matching the current color). Team cards: Wild Team Play — choose the color, and you may pass one card from your hand to your teammate; Wild Team Draw Four — the next player draws 4 and loses a turn, you choose the color, and you may pass one card to your teammate. Pass Symbol: one of each number 1–5 card in each color carries a pass symbol; whenever you or your teammate plays a card with it, the two of you pass one card to each other. Teammates may talk during play, but may not talk or hint about the cards in their hands, and when any Wild is played a teammate may not influence the color chosen. Shout 'UNO!' when you or your partner has one card left — your partner may call it for you; if neither of you calls it before the next player's turn, you draw 2. Going out as a team: if one partner plays their last card while the other still holds cards, that partner takes half of the other partner's remaining cards (rounded down) and play continues — both partners must have zero cards for the team to win the round. The winning team scores the cards left in opponents' hands; optional scoring plays to 500 points.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/HXT58-Eng.pdf",
+        "https://www.geekyhobbies.com/uno-teams-card-game-rules/",
+        "https://officialgamerules.org/game-rules/uno-teams/"
+      ]
+    }
+,
+    {
+      "id": "uno-party",
+      "name": "UNO Party!",
+      "year": 2022,
+      "players": "6–16",
+      "age": "7+",
+      "cards": "224 cards",
+      "tags": ["cards", "party"],
+      "difference": "Built for big groups: a doubled 224-card deck, a minimum of six players, and rules designed to keep a huge table moving. The headline addition is Speed Play — the classic Jump-In house rule made official, so anyone can play an exact-match card out of turn. Three new Wild cards (Point Taken, Wild Pile Up, Wild Drawn Together) turn the table into a pointing, linking, pile-building free-for-all, and a Direction Tracker card keeps everyone clear on which way play is going.",
+      "rulebook": "The deck has 224 cards (the 2025 edition has 168 cards and adds 0 cards). Remove the Direction Tracker Card and the Link Cards and set them aside. Deal 7 cards to each player; the rest form the draw pile. Place the Direction Tracker Card in the middle clockwise-side up and the Link Cards nearby. Flip the top card to start the discard pile (ignore it and flip another if it is an action card). The player left of the dealer starts. On your turn, play one card matching the top discard by color, number or symbol, or draw one card (playable immediately if it matches); you may also choose to draw even if you have a playable card. Classic actions: Draw Two, Reverse (flip the Direction Tracker Card when played), Skip, Wild, Wild Draw Four (only playable when you hold no card matching the current color; the next player may challenge — if you played it legally the challenger draws 6, if illegally you draw the 4). New rules: Speed Play — if you hold a number card matching BOTH the number and color of the top discard, you may play it immediately out of turn, and play continues from you; you must beat the current player to it, and if you play a non-matching card you take it back plus draw one. Point Taken — count down 3-2-1 out loud; on '1' every player points at one other player, and each player draws as many cards as there are fingers pointing at them (maximum 5). Wild Pile Up — take the top card from the draw pile (redrawing if it is a Wild) and place it face up to start a mini pile in front of the next player; players then take turns playing a card matching the mini pile's color (Wilds do not change the color, action cards do not trigger), passing the pile along, until someone cannot match and must take the whole mini pile into their hand; the discard pile's color becomes the mini pile's color. Wild Drawn Together — choose any two players and place a Link Card in front of each; from then on, whenever either linked player must draw cards for any reason, the other draws the same number; if two players are already linked, choose two new ones; the link ends when a Point Taken card is played. Shout 'UNO!' at one card left or draw 2 if caught. The first player to play their last card wins the round. Optional scoring: the round winner scores opponents' remaining cards (number cards face value; Draw Two, Point Taken, Reverse and Skip 20; Wild, Wild Draw Four, Wild Drawn Together and Wild Pile Up 50), and the first to 500 points wins the game.",
+      "notes": "A revised 2025 edition has 168 cards, supports up to 14 players, and adds 0 cards; the rules are the same as the 2022 original.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/HMY49-Eng.pdf",
+        "https://www.geekyhobbies.com/uno-party-card-game-rules-and-instructions-for-how-to-play/",
+        "https://www.geekyhobbies.com/uno-party-card-meanings/"
+      ]
+    },
+    {
+      "id": "uno-dare",
+      "name": "UNO Dare",
+      "year": 2014,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "108 cards + 4 Dare List cards",
+      "tags": ["cards", "party"],
+      "difference": "Classic UNO crossed with Truth or Dare. There are no Draw Two or Wild Draw Four cards at all — instead, Dare cards and Wild Dare cards force the next player to choose: draw 2 cards, or perform a dare from a Dare List card. The box includes four Dare List cards (Family, Show-Off, Daredevil, and House Rules, where the group writes its own dares), each with 16 dares, and some dares have effects that last until the player's next turn.",
+      "rulebook": "The deck has 108 playing cards plus 4 Dare List cards: 76 number cards (0–9 in each color), 8 Reverse, 8 Skip, 8 Dare (two of each color) and 8 Wild Dare. Before play, the group chooses one of the four Dare List cards — Family, Show-Off, Daredevil, or House Rules (blank, for writing your own dares) — and places it in the middle of the table where everyone can see it. Each player draws a card to pick the dealer (highest number deals; action cards count as zero), then the dealer deals 7 cards to each player. The rest form the draw pile; the top card is flipped to start the discard pile. The player left of the dealer starts. On your turn, play one card matching the top discard by color, number or symbol, or draw one card (playable immediately if it matches); you may also choose to draw even if you have a playable card. Reverse reverses the direction of play; Skip makes the next player lose a turn. Dare card (colored): the next player must either draw 2 cards OR perform a dare from the chosen Dare List card. Wild Dare: play it on anything, choose the color that continues play, and the next player must either draw 2 cards or perform a dare. If a player chooses a dare, they must complete it safely as agreed by the group — if they refuse or fail, they draw 2 cards instead. Some dares have ongoing effects that last until that player's next turn. Shout 'UNO!' when you have one card left or draw 2 if caught before the next player's turn. The round ends when a player plays their last card; that player scores points for the cards left in opponents' hands (number cards face value, Skip and Reverse 20, Wild and Dare cards 50). The first player to reach 500 points wins the game.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/CDY11-FR.pdf",
+        "https://www.geekyhobbies.com/how-to-play-uno-dare-card-game-rules-and-instructions/",
+        "https://officialgamerules.org/game-rules/uno-dare/"
+      ]
+    },
+    {
+      "id": "uno-attack",
+      "name": "UNO Attack!",
+      "year": 1998,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "112 cards + Card Launcher",
+      "tags": ["cards", "electronic"],
+      "difference": "An electronic Card Launcher replaces the draw pile. Instead of drawing one card, you press the launcher button and it randomly fires nothing, a few cards, or a whole burst (up to 12). It adds launcher-only cards — Hit 2, Wild Hit 4, Discard All, Wild Attack-Attack and Wild Customizable — and you may never play a card the launcher just gave you. Sold as UNO Extreme in Canada and the UK.",
+      "rulebook": "The set has 112 cards (some later editions have 106) plus the battery-powered Card Launcher (3 × C batteries). The dealer is chosen by highest drawn card, deals 7 cards to each player, flips one card to start the discard pile, and loads the rest face-down into the launcher, which is rotated to face the current player. On your turn, match the top discard by colour, number or symbol. If you cannot or choose not to play, press the launcher once: if nothing fires, play passes on; if cards fire, you take them and your turn ends — you may not play any card you just drew. Skip makes the next player lose a turn; Reverse flips direction; Hit 2 forces the next player to press the launcher twice and lose their turn; Wild Hit 4 forces four presses and lets you name the colour; Discard All lets you dump every card of that colour from your hand at once; Wild names a colour; Wild Customizable is a blank card you write a house rule on before play; Wild Attack-Attack lets you pick a colour and a target player, aim the launcher at them, and make them press twice. Hit 2 and Wild Hit 4 cannot be stacked. Say 'UNO' at one card — if caught, press the launcher twice. A round ends when a player empties their hand; they score the cards left in opponents' hands (numbers at face value; Skip/Reverse/Hit 2 = 20; Discard All = 30; Wild Hit 4 = 40; Wild/Wild Attack-Attack/Wild Customizable = 50). First player to 500 points wins.",
+      "notes": "The card set changed across editions — older sets had Trade Hands, Wild All Hit and Wild Hit Fire instead of some current cards.",
+      "sources": [
+        "https://unorules.nz/uno-attack-rules/",
+        "https://en.wikibooks.org/wiki/UNO/UNO_Attack",
+        "https://www.manualslib.com/manual/2144497/Mattel-Uno-Extreme.html"
+      ]
+    },
+    {
+      "id": "uno-triple-play",
+      "name": "UNO Triple Play",
+      "year": 2021,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "112 cards + Triple Play unit",
+      "tags": ["cards", "electronic"],
+      "difference": "An electronic unit holds THREE discard piles instead of one, and it lights up which pile(s) you are allowed to play to on each turn — sometimes only one, sometimes all three. Each pile can overload: play too many cards to one pile and it flashes a penalty of 1–4 cards you must draw. New cards are Discard Two of the Same Color, Wild Clear and Wild Give Away, and there is an optional 7-second Timer Mode.",
+      "rulebook": "The set has 112 cards plus the Triple Play unit. Choose Regular or Timer Mode with the switch on the unit's base and switch it on. Deal 7 cards to each player; the rest form a face-down draw pile. Flip one number card face-up onto each of the unit's three discard spaces (action cards are replaced with number cards), then press the yellow Go button. At the start of your turn the unit lights one, two or all three piles — you may only play to a lit pile, matching the top card by colour, number or symbol — then press that pile's button (it beeps). If you cannot play, draw one card; if it fits a lit pile you may play it, otherwise press any lit pile's button. You may also choose to draw instead of playing. Centre lights warn how close a pile is to overloading: green is safe, yellow is caution, red is close. Pressing a pile's button can overload it — the unit sounds and shows a number (1–4), and you draw that many cards. If your last card overloads the pile, you do not go out; you draw and keep playing. Special cards: Reverse flips direction; Skip makes the next player lose a turn; Discard Two of the Same Color is played together with a second card of the same colour (if the second is an action card, it applies); Wild can be played on anything and the next player on that pile chooses the colour by what they play; Wild Clear is played then its pile button is held for two seconds to reset that pile's overload level to green; Wild Give Away lets you hand an overload penalty to other players however you like instead of taking it yourself. Say 'UNO' at one card — if caught, draw 2. The first player to play their last card into a lit pile without overloading it wins the hand. In multi-round play, the winner scores opponents' remaining cards (numbers at face value; Skip/Reverse/Discard Two = 20; Wild/Wild Clear/Wild Give Away = 50) and the first to 500 points wins. In Timer Mode you have only 7 seconds per turn; if time runs out you draw 6 cards.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/GXV87-Eng.pdf",
+        "https://www.geekyhobbies.com/how-to-play-uno-triple-play-card-game-rules-and-instructions/",
+        "https://itsmanual.com/mattel/gxv87-uno/"
+      ]
+    },
+    {
+      "id": "uno-spin",
+      "name": "UNO Spin",
+      "year": 2005,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "112 cards + Spin wheel",
+      "tags": ["cards", "electronic"],
+      "difference": "A physical spinning wheel sits in the middle of the table. Twenty Spin cards (the 1–5 of each colour, marked with a swirl) force a spin, and the wheel can make you draw cards until a colour appears, dump every card of one colour or number, trade hands, show your hand to everyone, fight a 'War' of highest cards, or race to shout 'UNO Spin'. The 2005 and 2025 editions have different wheel spaces.",
+      "rulebook": "The set has 112 cards plus the Spin wheel. In the 2005 edition the dealer is chosen by highest drawn card; in the 2025 edition the group simply picks a dealer. Deal 7 cards to each player; the rest form a face-down draw pile (in the centre of the wheel in 2005), and flip the top card to start the discard pile (in 2025 an action card is ignored and another is flipped; in 2005 a flipped action card applies, except Wild Draw Four). On your turn, match the top discard by colour, number or symbol; if you cannot or choose not to play, draw one card and play it if possible. Standard action cards are Skip, Reverse, Draw Two (no stacking — you cannot answer one with your own), Wild, and Wild Draw Four (only if you hold no card matching the discard colour; challengeable — a wrong challenge costs the challenger 6 cards, an illegal play costs the player the 4 cards). Spin cards play like normal number cards but trigger a spin: in the 2005 edition the NEXT player spins instead of taking a turn; in the 2025 edition the player who played the Spin card spins. The 2005 wheel has: UNO Spin (race to shout it — first discards any one card), Discard Colour, Discard Number, Draw Red, Draw Blue (keep drawing until that colour or a Wild appears, keeping all cards), War (everyone reveals their highest number card; the highest discards it; ties reveal the next-highest), Show Hand, Trade Hands (all hands pass left), and Almost UNO (discard down to two cards). The 2025 wheel has: Colour Draw (draw until the spun colour), Wild Colour Draw (pick a colour, draw until it appears), Colour Discard (dump all cards of a chosen colour to the bottom of the discard pile), Swap Hands (trade with a chosen player), and 2X (everyone plays two cards per turn until the next spin). Say 'UNO' at one card — if caught, draw 2. In the 2005 edition the round winner scores opponents' remaining cards and the first to 500 points wins the match; in the 2025 edition the player who empties their hand wins the game outright.",
+      "notes": "The 2005 and 2025 editions have genuinely different wheels, including who spins: in 2005 the next player spins instead of taking a turn; in 2025 the player who played the Spin card spins. The chatbot should note which edition is being asked about.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Uno_Spin",
+        "https://service.mattel.com/instruction_sheets/J3719%20Printable.pdf",
+        "https://www.geekyhobbies.com/uno-spin-rules/"
+      ]
+    },
+    {
+      "id": "uno-flash",
+      "name": "UNO Flash",
+      "year": 2007,
+      "players": "3–6",
+      "age": "7+",
+      "cards": "108 cards + Flash unit",
+      "tags": ["cards", "electronic"],
+      "difference": "An electronic unit picks the NEXT player completely at random — there is no fixed turn order, and you might even be picked twice in a row — and enforces a per-turn time limit (4 seconds, 6 seconds, or unlimited) with a buzzer penalty for being too slow. It adds the SLAP card, which turns the game into a reflex race where the slowest player to slap their button draws 2 cards.",
+      "rulebook": "The set has 108 cards plus the UNO Flash game unit. Set the speed switch on the unit's base (4 seconds, 6 seconds, or unlimited time per turn), then switch it on. The dealer is chosen by highest drawn card (symbols count as zero) and deals 7 cards to each player; the rest go face-down in one side of the tray as the draw pile, and the top card is flipped to start the discard pile in the other side (a Wild Draw Four or Slap flipped at the start is returned and another card flipped; other action cards apply to the first player). Each player claims the Player Button in front of them, then the Play/Pause button is pressed and the unit lights up a random player's button — that player must play a card matching the top discard by colour, number or symbol, then press their own button, and the unit immediately picks the next player. If you cannot or choose not to play, draw one card and play it if possible, then press your button. If the buzzer sounds before you press your button, draw 2 penalty cards. Special cards: Draw Two (the next player the unit selects draws 2 and misses their turn — even if that player is you); Skip (the next selected player loses their turn but must still press their button in time); Wild (choose the colour); Wild Draw Four (choose the colour plus the next selected player draws 4 and misses their turn; only if you hold no card matching the discard colour — challengeable, with a guilty player drawing the 4 instead and an innocent challenger drawing 6); Slap (play it, press the SLAP button instead of your Player Button — the unit enters Slap mode and all opponents race to press their Player Buttons; the last one to slap draws 2; press the flashing button to resume). Say 'UNO' at one card — if caught, draw 2. A round ends when a player empties their hand; they score the cards left in opponents' hands (numbers at face value; Draw Two/Skip/Slap = 20; Wild/Wild Draw Four = 50). First player to 500 points wins; an alternative elimination scoring is also in the rules.",
+      "notes": "The official sheet says 3–6 players, not 2–6.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/M1002.pdf",
+        "https://www.ultraboardgames.com/uno/flash-game-rules.php",
+        "https://www.geekyhobbies.com/uno-flash-card-game-review-and-rules/"
+      ]
+    },
+    {
+      "id": "uno-blast",
+      "name": "UNO Blast",
+      "year": 2012,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "110 cards + Card Blaster",
+      "tags": ["cards", "electronic"],
+      "difference": "A Card Blaster with four mystery slots replaces normal drawing. Every card you must draw goes into a slot of your choice — and one hidden slot fires, blasting all the cards stored inside back out at you. It has no 0 cards and no Draw Two; instead it has Draw One, Discard Color (dump every card of one colour at once) and Wild Blast (force the next player to keep feeding the Blaster until it explodes).",
+      "rulebook": "The set has 110 cards (numbers 1–9 only, 18 per colour) plus the Card Blaster, which runs on 3 × AA batteries and sleeps after 3 minutes of inactivity (the Reset button wakes it or starts a new round). The dealer is chosen by highest drawn card (symbols count as zero) and deals 7 cards to each player; the rest form a face-down draw pile, and the top card is flipped to start the discard pile (an action card is put back and another flipped). On your turn, match the top discard by colour, number or symbol. If you cannot play — or choose not to — draw a card from the draw pile and insert it into any empty Blaster slot. If it stays in, you are safe and your turn ends (the card stays in the Blaster, not your hand, and you may not play a card you drew that turn). If it triggers the blast, take all the cards that shoot out into your hand and your turn ends. Special cards: Draw One (the next player draws 1 card into the Blaster), Reverse, Skip, Discard Color (discard all cards of that colour from your hand at once), Wild (choose the colour), and Wild Blast (the next player must keep drawing cards into the Blaster until it fires, then takes all the ejected cards — up to 4). Say 'UNO' at one card — if caught, draw 2 cards. A round ends when a player empties their hand; they score points for the cards left in opponents' hands. First player to 500 points wins (alternative scoring: keep a running tally of points caught with, and when someone reaches 500 the lowest total wins). If the draw pile runs out before anyone goes out, the discard pile is reshuffled and play continues.",
+      "notes": "The instruction sheet does not print per-card point values — only the first-to-500 win condition — so no values are given here.",
+      "sources": [
+        "https://manualmachine.com/mattel/y2316/1256767-user-manual/",
+        "https://www.unorules.com/uno-blast-rules/",
+        "https://manualzz.com/doc/html/2072340/mattel-uno-blast-card-game-instruction"
+      ]
+    }
+,
+    {
+      "id": "uno-power-grab",
+      "name": "UNO Power Grab",
+      "year": 2012,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "112 cards + 4 Power Towers",
+      "tags": ["cards", "electronic"],
+      "difference": "Four plastic Power Towers (U, N, O and !) sit on the table, and whoever holds one is immune to a specific action card. Some number cards carry Power Icons — play one and you grab the matching tower, often snatching it straight from another player. It is the only UNO version where you can block an attack card played against you.",
+      "rulebook": "The set has 112 cards (numbers 1–9 only) plus 4 Power Towers and a Play Tray with slots for the draw and discard piles. The dealer is chosen by highest drawn card (action cards count as zero) and deals 7 cards to each player; the rest go face-down in one tray slot as the draw pile, the four towers are placed beside the tray, and the top card is flipped into the other slot to start the discard pile (a flipped action card follows its special instructions). On your turn, match the top discard by colour, number or symbol; if you cannot or choose not to play, draw one card and play it if possible. Power Icons (U, N, O, !) appear on some number cards, twice per colour per icon. You match these cards by colour or number only — never by icon — but when you play one, you claim the matching Power Tower, taking it from whoever holds it or from the table (the tower's colour need not match the card). Each tower protects you against one action card while you hold it: U (red) blocks Draw One, N (blue) blocks Draw Two, O (green) blocks Wild Draw Four, and ! (yellow) blocks Skip — when that card is played against you, you may block it and ignore its effect. Special cards: Draw One (next player draws 1 and misses their turn), Draw Two (next player draws 2 and misses their turn), Reverse, Skip, Grab-2-Towers (grab any two towers of your choice, from players or unclaimed), Wild Grab-A-Tower (grab any one tower), Wild (choose the colour), and Wild Draw Four (choose the colour plus the next player draws 4 and misses their turn; only if you hold no card matching the discard colour). Say 'UNO' at one card — if caught, draw 2. A round ends when a player empties their hand; they score the cards left in opponents' hands, and the first player to 500 points wins (an alternative elimination scoring is also in the rules).",
+      "notes": "The sources read do not print per-card point values — only the first-to-500 win condition — so no values are given here.",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/UNO%20Power%20Grab%20Rules.pdf",
+        "https://manuals.plus/m/04aff681054a5a7c52d235583e312ed91d95277db753d0658ae9a42bfa1533da",
+        "https://www.unorules.com/uno-power-grab-rules/"
+      ]
+    },
+    {
+      "id": "uno-roboto",
+      "name": "UNO Roboto",
+      "year": 2010,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "112 cards + Roboto unit",
+      "tags": ["cards", "electronic"],
+      "difference": "A small talking robot is the referee and host. It records each player's name (up to 3 seconds) and one custom House Rule (up to 10 seconds) in your own voice, calls players by name, randomly interrupts the game with Surprise Commands — like making two players duel, or making someone discard all their red cards — and the discard pile sits in a tray on top of its head.",
+      "rulebook": "The set has 112 cards (108 standard UNO cards plus 4 House Rule reference cards, which are removed before play) plus the UNO Roboto unit, which runs on 3 × AA batteries and sleeps after 1 minute of inactivity (press the Discard Plate to wake it). Remove the 4 House Rule cards and set them aside. Deal 7 cards to each player; the rest form a face-down draw pile, and the top card is flipped face-up into the tray on the robot's head to start the discard pile (an action card is returned and another flipped). Switch the robot on, then each player holds the red Record button and speaks their name into the microphone on its belly (up to 3 seconds each); press the Discard Plate when all names are recorded. The robot then picks a player to record one special House Rule (up to 10 seconds); press the Discard Plate to skip this step. The robot calls out who goes first, and play proceeds clockwise following classic UNO matching (colour, number or symbol); if you cannot or choose not to play, draw one card and play it if possible. Every time you place a card on the discard pile in normal play, press the Discard Plate once (it beeps to confirm) — do not press it for cards discarded because of a Surprise Command. The robot interrupts at random with Surprise Commands: it may tell one player to record a nickname for another player (used for the rest of the game), or name two players for a DUEL in which both race a challenge and the loser draws 2; it then names who continues play. When it calls 'House Rule!', all players race to complete your recorded rule and the last to finish draws 2. If a Surprise Command puts a new card on the discard pile, it cancels the card beneath it and affects whoever resumes play. Standard action cards apply: Draw Two, Reverse, Skip, Wild, and Wild Draw Four (only if you hold no card matching the discard colour; challengeable — a guilty player draws the 4, an innocent challenger draws 6). Say 'UNO' at one card — if caught, draw 2. The game is a single round with no points: the first player to play their last card presses the blue Win button (not the Discard Plate) and the robot congratulates the winner. To play again, press the Discard Plate — names stay recorded but a new House Rule is recorded; to change players, switch the robot off and on. The other buttons are green Repeat (repeats the last thing said) and yellow Volume (cycles 3 volume settings).",
+      "notes": "Year is 2010 per Wikipedia and the Mattel object record; some listings (e.g. BoardGameGeek) say 2011. The game is a single round with no points scoring.",
+      "sources": [
+        "https://www.ultraboardgames.com/uno/roboto-game-rules.php",
+        "https://www.unorules.com/uno-roboto-rules/",
+        "https://groupgames101.com/uno-roboto-rules/"
+      ]
+    },
+    {
+      "id": "uno-stacko",
+      "name": "UNO Stacko",
+      "year": 1994,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "45 blocks",
+      "tags": ["board"],
+      "difference": "This is not a card game at all — it is UNO crossed with Jenga. Instead of cards there are 45 coloured plastic blocks printed with UNO numbers and action symbols, stacked into a tower. You pull a block matching the colour or number of the last one pulled and restack it on top, and whoever makes the tower fall loses. Early editions included a die; newer editions do not.",
+      "rulebook": "The set has 45 blocks: 8 number blocks (1–4) in each of red, blue, green and yellow, plus 4 Draw Two, 4 Reverse, 4 Skip and 1 Wild action block, and a loading tray. The first player builds the tower by laying layers of 3 blocks side by side, each layer at right angles to the one below, using the loading tray to straighten it; play then passes to the left. The first player pulls any block except from the top level, using one hand only, and stacks it on top at right angles to the level below; a 3-block level must be completed before a new one is started. The next player must pull a block matching the colour or number of the last pulled block (a Wild lets the puller name a colour). Blocks may only be pulled from below the highest completed level. You may touch blocks to find a loose one, but must restore it to its original position with one hand before touching another; the tower may be straightened with one hand whenever needed. Your turn ends as soon as you let go of the block you placed on top. Action blocks: Draw Two — the next player must pull and stack 2 blocks of the same colour as the Draw Two (action blocks may not be pulled for these two), and the following player must then match the second block drawn; Reverse — the direction of play reverses, and the next player must pull a block matching the Reverse's colour (or a Wild); Skip — the next player is skipped; Wild — the puller chooses a colour. There are no points and no rounds: if you cause the tower to fall, you lose, and the winner is the player who last successfully pulled and restacked a block.",
+      "notes": "No points scoring at all — last player standing wins, so the tracker's stats should not expect a 500-point target for it.",
+      "sources": [
+        "https://www.ultraboardgames.com/uno/stacko-game-rules.php",
+        "https://www.geekyhobbies.com/uno-stacko-rules/",
+        "https://www.unorules.com/uno-stacko/"
+      ]
+    },
+    {
+      "id": "uno-quatro",
+      "name": "UNO Quatro",
+      "year": 2023,
+      "players": "2–4",
+      "age": "7+",
+      "cards": "44 tiles",
+      "tags": ["board"],
+      "difference": "UNO Quatro is not a card game at all — it is UNO crossed with Connect Four. Instead of cards, players drop tiles into a seven-column upright rack, trying to line up four tiles in a row by colour or number. Once a tile is placed, it belongs to the shared board and anyone can build off it. Three special tiles (Swap, Push, Minus 2) let you rearrange the board or shrink a rival's hand.",
+      "rulebook": "Set up the upright rack in the middle of the table and mix all 44 tiles in the bag. Each player draws 3 tiles at random to form a hidden hand. The youngest player goes first; play goes clockwise. On your turn, slide one tile from your hand into any of the 7 columns — it drops to the lowest free space. If the tile touches no other tile, any tile may be played. If it touches other tiles (left, right, below, or diagonally), it must match at least one touching tile by colour or number. After playing, draw a tile from the bag to bring your hand back to 3. If you cannot legally play any tile, discard one tile from your hand into the bag and draw a replacement; if that new tile is playable, you may play it at once. Special tiles: Swap — swap the positions of any two whole columns on the rack; Push — push a column down so the bottom tile is knocked out of the rack and returned to the bag (the Push tile must still match by colour or number in its final spot, and it may be played into a full column); Minus 2 — the next player must return two tiles from their hand to the bag, leaving them with one tile for their next turn. The first player to have four tiles matching by colour or number in a vertical, horizontal, or diagonal row wins immediately.",
+      "sources": [
+        "https://www.geekyhobbies.com/uno-quatro-board-game-rules-and-instructions-for-how-to-play/",
+        "https://matteluno.fandom.com/wiki/Uno_Quatro",
+        "https://d6.lt/en/uno-quatro/"
+      ]
+    },
+    {
+      "id": "uno-h2o",
+      "name": "UNO H2O",
+      "year": 2004,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "108 cards",
+      "tags": ["cards", "water"],
+      "difference": "UNO H2O plays exactly like classic UNO, but the cards are transparent, waterproof plastic, so the game survives pools, beaches, and wet hands; it comes in a waterproof carry case with a clip. The only gameplay change is two new Wild Downpour cards that force every player at the table to draw. A separate 2005 variant, UNO H2O Splash, adds a Whirlpool random-effect device, and a later 'H2O To Go' reissue is plain waterproof classic UNO.",
+      "rulebook": "The deck has 108 clear plastic cards: number cards 0–9 in red, blue, green, and yellow; Skip, Reverse, and Draw Two action cards in each colour; 4 Wild cards; 4 Wild Draw Four cards; plus the Wild Downpour 1 and Wild Downpour 2 cards. Shuffle and deal 7 cards to each player. Place the rest face down as the draw pile and flip the top card to start the discard pile. The player to the dealer's left goes first, clockwise. On your turn, play one card matching the top discard by colour, number, or symbol, or play a Wild card at any time. Skip makes the next player lose a turn; Reverse flips the direction of play; Draw Two makes the next player draw 2 cards and lose a turn; Wild lets you name the next colour; Wild Draw Four makes the next player draw 4 and lose a turn, and you name the colour (it may only be played when you hold no card matching the current colour). Wild Downpour 1 or 2 makes every player draw 1 or 2 cards, and the player who played it names the new colour. If you cannot play, draw one card; if it is playable, you may play it at once. When you are down to one card, shout 'UNO!'; if caught forgetting before the next player's turn, draw 2 cards. The first player to shed all their cards wins the round and scores points for the cards left in opponents' hands: number cards at face value, Draw Two, Skip, Reverse, and Wild Downpour cards 20 points each, Wild and Wild Draw Four 50 points each. The first player to reach 500 points wins the game.",
+      "notes": "A separate 2005 variant, UNO H2O Splash, adds a Whirlpool random-effect device; the later 'H2O To Go' reissue is plain waterproof classic UNO.",
+      "sources": [
+        "https://www.unorules.com/uno-h2o-rules/",
+        "https://service.mattel.com//instruction_sheets/P1703 English.pdf",
+        "https://en.wikipedia.org/wiki/Uno_(card_game)"
+      ]
+    },
+    {
+      "id": "uno-junior",
+      "name": "UNO Junior",
+      "year": 1992,
+      "players": "2–4",
+      "age": "3+",
+      "cards": "45–56 cards",
+      "tags": ["cards", "kids"],
+      "difference": "UNO Junior is UNO simplified for preschoolers. Cards show animals or characters instead of just numbers, so children match by colour, number, or character — no reading needed. Each player is dealt only 5 cards, and the game has three difficulty levels that add action cards as children grow, so the same box grows with the child.",
+      "rulebook": "The deck is smaller than classic UNO (45–56 cards depending on the edition): character or animal cards numbered 0–8 in four colours, plus Draw One, Draw Two, Skip, Reverse, and Wild action cards. Choose a level before play. Level 1, Beginner: remove all action cards from the deck — the game is pure matching, teaching turn-taking and colour/number recognition. Level 2, Intermediate: add some action cards back in. Level 3, Advanced: use the full deck including the Draw One and Draw Two penalty cards. Shuffle the cards for the chosen level and deal 5 cards to each player (younger children may lay their cards face up). Place the rest face down as the draw pile and flip the top card to start the discard pile. On your turn, play a card matching the top discard by colour, number, or character; an action card may be played on top of a matching action card regardless of colour. Draw One makes the next player draw 1 card and lose a turn; Draw Two makes them draw 2 and lose a turn; Skip makes the next player lose a turn; Reverse flips the direction of play; Wild can be played at any time and lets you name the next colour. If you cannot match, draw one card from the draw pile; if it matches, play it at once. When you are down to your last card, yell 'UNO!'; if caught forgetting, draw 2 extra cards. The first player to get rid of all their cards wins the round. There is no points scoring in UNO Junior.",
+      "notes": "Year is 1992 for the original; a re-run of the research found 1993, and the current HGD13 edition is dated 2020. There is no points scoring in UNO Junior.",
+      "sources": [
+        "https://service.mattel.com//instruction_sheets/HGD13.pdf",
+        "https://www.geekyhobbies.com/uno-junior-card-game-rules-and-instructions/",
+        "https://unorules.nz/uno-junior-rules/"
+      ]
+    }
+,
+    {
+      "id": "uno-coloradd",
+      "name": "ColorADD UNO",
+      "year": 2017,
+      "players": "2–10",
+      "age": "7+",
+      "cards": "108 cards + 2 reference cards",
+      "tags": ["cards", "colourblind"],
+      "difference": "ColorADD UNO is classic UNO made playable for colourblind players. Every card carries a small ColorADD symbol that identifies its colour, and the box includes two reference cards explaining the symbol system. Apart from the symbols, the deck, rules, and scoring are identical to classic UNO.",
+      "rulebook": "The deck has 108 cards plus 2 ColorADD reference cards: number cards 0–9 in red, blue, green, and yellow; Skip, Reverse, and Draw Two action cards in each colour; 4 Wild cards; and 4 Wild Draw Four cards. Each player draws a card to pick the dealer (highest number deals; action cards count as zero). The dealer shuffles and deals 7 cards to each player, places the rest face down as the draw pile, and flips the top card to start the discard pile. The player to the dealer's left starts, clockwise. On your turn, play a card matching the top discard by number, colour (or its ColorADD symbol), or action. Skip makes the next player lose a turn; Reverse flips the direction of play; Draw Two makes the next player draw 2 cards and lose a turn; Wild can be played at any time and lets you name the next colour; Wild Draw Four makes the next player draw 4 and lose a turn and lets you name the colour — but it may only be played when you do not hold a card matching the current colour. If you cannot play, draw one card from the draw pile; if it matches, you may play it at once. When you play your next-to-last card, yell 'UNO!'; if caught forgetting before the next player's turn, draw 2 cards. The first player to shed all their cards ends the round and scores points for cards left in opponents' hands: number cards at face value, Draw Two, Reverse, and Skip 20 points each, Wild and Wild Draw Four 50 points each. If the last card played is a Draw Two or Wild Draw Four, the next player still draws those cards. If the draw pile runs out, reshuffle the discard pile. The first player to reach 500 points wins.",
+      "sources": [
+        "https://www.unorules.com/uno-coloradd-rules/",
+        "https://www.ultraboardgames.com/uno/color-add-game-rules.php"
+      ]
+    },
+    {
+      "id": "dos",
+      "name": "DOS",
+      "year": 2018,
+      "players": "2–4",
+      "age": "7+",
+      "cards": "108 cards",
+      "tags": ["cards"],
+      "difference": "DOS is Mattel's sequel to UNO and a genuinely different game, not a reskin. There is no single discard pile to match — instead you match numbers against a face-up Centre Row of two or more cards, and you can play two cards that add up to a target number. Colour only matters for bonuses, and there is no 2 in the deck at all (the Wild DOS card is the 2 — that is the joke in the name).",
+      "rulebook": "The deck has 108 cards: in each of the four colours, three each of 1, 3, 4, and 5; two each of 6, 7, 8, 9, and 10; and two Wild # cards — plus 12 Wild DOS cards. There is no number 2. Each player draws a card to pick the dealer (highest deals; symbols count as zero). Deal 7 cards to each player. The dealer places two cards face up in the middle to form the Centre Row, with the deck beside it as the draw pile. The player to the dealer's left starts, clockwise. On your turn, match against the Centre Row or draw. A Single Match plays one card with the same number as a Centre Row card — colour does not matter. A Double Match plays two cards that add up to a Centre Row card's number (for example, 3 + 4 against a 7). You may match each Centre Row card, but only once per Centre Row card per turn. Colour Match Bonus: if your card matches the target's number and colour, you may place one extra card from your hand face up into the Centre Row. Double Colour Match: if both cards in a double match share the target's colour, every other player draws a card and you add one card from your hand to the Centre Row. Wild DOS counts as a 2 of any colour (you choose the colour); Wild # counts as any number from 1 to 10 in its printed colour. If you cannot (or choose not to) match, draw one card; if it lets you match, you may play it at once; if you still cannot match, place one card from your hand face up in the Centre Row. At the end of your turn, all cards you played and the Centre Row cards you matched go to the discard pile, and the Centre Row is refilled from the deck until it holds at least two cards. When you have exactly two cards left, you must shout 'DOS!'; if another player catches you failing to, you draw penalty cards. The first player to shed all their cards wins the round and scores points for the cards left in opponents' hands. The first player to reach 200 points wins the game.",
+      "notes": "This summary is the original 2018 first edition (Centre Row, colour bonuses, 200 points). A later second edition plays differently — two discard piles, matching by colour/number/symbol — so the chatbot should name the edition.",
+      "sources": [
+        "https://findtherules.com/games/dos",
+        "https://en.wikibooks.org/wiki/?title=UNO%2FDOS&oldid=4354349",
+        "https://manuals.plus/m/478609a59b0397519aa7221ca728740a7a1d89b46e104269a80831693345f43d"
+      ]
+    },
+    {
+      "id": "ono-99",
+      "name": "ONO 99",
+      "year": 1980,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "112 cards (2022 deck)",
+      "tags": ["cards"],
+      "difference": "ONO 99 shares UNO's family but is not a matching game at all — it is an adding game. Players take turns adding cards to one running total and must avoid being the player who pushes the total to 99 or more. There is no colour matching and no shedding your hand; the goal is simply to be the last player still standing.",
+      "rulebook": "The 2022 deck has 112 cards: number cards 0–10 (eight 0s, six each of 1–9, ten 10s), plus ONO 99 cards, Reverse cards, Minus 10 cards, and Play 2 cards. (The 1980 deck had 54 cards — three each of 2–9, ten 10s, four Hold, six Reverse, four Minus Ten, two Double Play, four 99 cards — plus 24 tokens.) Shuffle and deal 4 cards face down to each player; the rest form the draw pile. The running total starts at zero. The player to the dealer's left starts, clockwise. On your turn, play one card and announce the new running total, then immediately draw a replacement card so you always hold 4 cards. Number cards add their value to the total. Reverse keeps the total the same and flips the direction of play. Minus 10 subtracts 10 from the total (in the 2022 version the total can never go below zero; the 1980 version allowed negative totals). Play 2 (called Double Play in 1980) forces the next player to play two cards on their turn; they may dodge it by playing a Reverse or their own Play 2 instead — and if they play their first card but cannot play a second, they are eliminated. Hold (1980 only) adds zero and passes the same total on. The ONO 99 card can never be played and sits dead in your hand; if you collect four of them in the 2022 version, you may discard all four and draw four replacements (in 1980 there was no way to shed them, and holding only ONO 99 cards eliminated you; an optional 1980 rule let you play one whenever the total ended in 0). If you cannot play any card that keeps the total below 99, you are eliminated: lay your cards out and skip your turns for the rest of the round. The last player remaining wins the round. In the 1980 version, eliminated players lost a token (three tokens each at the start); losing all tokens knocked you out of the game, and the last player with tokens won.",
+      "notes": "The 2022 deck has 112 cards and 2–6 players; the 1980 deck had 54 cards plus 24 tokens, 2–8 players, and allowed negative totals.",
+      "sources": [
+        "https://www.geekyhobbies.com/how-to-play-ono-99-card-game-rules-and-instructions/",
+        "http://ia801405.us.archive.org/11/items/gameofono99/Ono 99--Game Rules (1980)_text.pdf",
+        "https://gigazine.net/gsc_news/en/20220604-ono-99/"
+      ]
+    },
+    {
+      "id": "uno-golf",
+      "name": "UNO Golf",
+      "year": 2025,
+      "players": "2–8",
+      "age": "7+",
+      "cards": "112 cards",
+      "tags": ["cards"],
+      "difference": "UNO Golf throws out the hand of cards entirely and plays like golf: each player lays six cards face down in a 2×3 grid and spends nine rounds swapping in lower cards and clearing matched columns, aiming for the lowest total score — zero is the perfect 'hole in one.' There is no matching against a discard pile and no shedding your hand; the only new card is the Double Draw 2, which dumps extra face-down columns on your rivals.",
+      "rulebook": "The deck has 112 cards: number cards 0–6, three of each number in each colour (84 cards); 8 Draw 2; 4 Double Draw 2; 8 Reverse; 8 Skip. (UNO Zero boxes also include score sheets.) Shuffle and deal 6 cards face down to each player. Place the rest face down as the draw pile and flip the top card to start the discard pile; if it is an action card, ignore it and flip another. Each player arranges their 6 cards in a 2×3 grid, all face down, then flips any one card in their grid face up. The player to the dealer's left starts, clockwise. On your turn, draw the top card of the draw pile or take the top card of the discard pile. A card taken from the draw pile may be kept or discarded: to keep it, swap it face up into any spot in your grid and place the replaced card face up on the discard pile; to discard it, place it on the discard pile and flip any one face-down card in your grid face up. A card taken from the discard pile must be placed into your grid — you cannot discard it again that turn. Action cards only take effect when they end up face up on top of the discard pile at the end of your turn; in your grid they are just worth the points printed in their corners. Reverse flips the direction of play; Skip makes the next player lose a turn; Draw 2 makes the next player draw 2 cards unseen and add them face down to their grid as a new column, then lose their turn; Double Draw 2 lets the player choose either two other players to each draw 2 unseen cards as a new column, or one player to draw 4 unseen cards as two new columns — nobody loses a turn. Clearing columns: at any time, if the two face-up cards in a vertical column match by colour or number, you may discard both cards from your grid onto the discard pile (you choose which of them lands on top). When you have only one face-down card left in your grid, call 'UNO!'; if caught forgetting before the next player's turn, draw 2 cards face down into your grid as a new column. The round ends when one player's grid is entirely face up; everyone else flips their remaining face-down cards, clears any final matching columns, then totals the points in their grid (number cards at face value, action cards at their printed points). The lowest score wins the round and starts the next one. After 9 rounds, the player with the lowest total score wins the game.",
+      "notes": "UNO Zero is the same game under a different regional name; the UNO wiki reports one extra difference — in UNO Zero you cannot take action cards from the discard pile — but this is not confirmed in Mattel's own sheet.",
+      "sources": [
+        "https://service.mattel.com//instruction_sheets/JGM11_DOM.pdf",
+        "https://www.geekyhobbies.com/uno-golf-rules/",
+        "https://www.wildcardwiki.com/variation.php?slug=uno-golf"
+      ]
+    },
+    {
+      "id": "liars-uno",
+      "name": "Liar's UNO",
+      "year": 2025,
+      "players": "2–6",
+      "age": "7+",
+      "cards": "112 cards",
+      "tags": ["cards", "bluffing"],
+      "difference": "Liar's UNO builds bluffing into classic UNO. Every number card comes in two versions — a Regular Card played face up, and a Liar's Card (marked with a white circle) played face down while you announce what it supposedly is. Anyone can challenge the claim: catch a liar and they draw, accuse an honest player and you draw instead. A 0 passes every hand along, a 7 forces a hand swap, and a special Wild Liar's Challenge card turns the whole table into a bluffing round.",
+      "rulebook": "The deck has 112 cards: one Regular Card and one Liar's Card of each number in each colour, all action cards as Liar's Cards, plus Wild Liar's Challenge cards; the cards also carry ColorADD-style symbols. Shuffle and deal 7 cards to each player. Place the rest face down as the draw pile and flip the top card to start the discard pile; if it is an action card, ignore it and flip another; a flipped Liar's Card counts as a normal card. The player to the dealer's left starts, clockwise. Regular Cards are played face up and must match the top discard by colour, number, or symbol. Liar's Cards are always played face down, and you must announce what the card is. If it genuinely matches the discard, you may tell the truth (or bluff anyway); if it does not match, you may only bluff — but the lie must be plausible, meaning a card you could normally play (any card of the matching colour, any card of the matching number, or a Wild Draw Four). Any player may challenge a face-down card before the next player's turn begins. If challenged, flip it over: if you told the truth, the challenger draws 1 card; if you lied, you take the card back and draw 1 card. If nobody challenges, the card counts as whatever you claimed — including action effects, so an unchallenged fake Draw Two still makes the next player draw. You may never play a Regular Card face down pretending it is a Liar's Card; if challenged and caught doing so, you take it back and draw 6 cards. If you cannot or choose not to play, draw one card; if it matches, you may play it at once. Action cards: Skip makes the next player lose a turn; Reverse flips the direction of play; Draw Two makes the next player draw 2 and lose a turn (it cannot be stacked or passed on); 0 makes every player pass their whole hand to the next player in the current direction of play; 7 forces you to swap your hand with a player of your choice; Wild Draw Four is wild, has no play restriction (unlike classic UNO), makes the next player draw 4 and lose a turn, and you name the colour. Wild Liar's Challenge is always played face up: you name a colour, and every other player places a card of that colour face down in front of them and announces it (lying if they wish, but they must claim a card of the named colour). You then challenge players one by one: a caught liar takes their card back and draws 1, and you may keep challenging; once you challenge an honest player or run out of players, all truthful or unchallenged players discard the cards they placed, the discard pile becomes your chosen colour, and play continues. When you are down to one card, shout 'UNO!'; if caught forgetting, draw 2 cards. The first player to play their last card wins; if that last card was a face-down Liar's Card, it can still be challenged — a caught lie takes it back and draws 1, while the truth wins the game.",
+      "sources": [
+        "https://manuals.plus/m/aa96aeae6095aa4a42f9d3586ecd8c27b4e9d8d791e787ba7ac7882c72a1d32b",
+        "https://www.geekyhobbies.com/liars-uno-rules/",
+        "https://www.wildcardwiki.com/variation.php?slug=liars-uno"
+      ]
+    }
+  ]
+}
