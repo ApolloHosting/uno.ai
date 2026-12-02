@@ -23,7 +23,8 @@
   --tab-h: 64px;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 [hidden] { display: none !important; }
 
 html, body { margin: 0; padding: 0; }

@@ -1,5 +1,8 @@
-/* unodex — offline shell cache. API calls are never cached. */
-var CACHE = 'unodex-v1';
+/* unodex — offline shell cache. API calls are never cached.
+   v2: navigation requests (the HTML shell) are NETWORK-FIRST so a new
+   deploy reaches the user on the next open instead of serving the old
+   cached shell. Other same-origin files stay stale-while-revalidate. */
+var CACHE = 'unodex-v2';
 var SHELL = [
   '/',
  '/index.html', '/style.css', '/app.js', '/manifest.json',
@@ -26,6 +29,21 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/api/') === 0) return; // live AI data only, never cached
+  var isNav = e.request.mode === 'navigate' ||
+    url.pathname === '/' || url.pathname === '/index.html';
+  if (isNav) {
+    // Network first for the shell: a new deploy shows up on the next open.
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match(e.request); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       var net = fetch(e.request).then(function (res) {
