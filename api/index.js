@@ -19,13 +19,28 @@ const PORT = process.env.PORT || 3000;
 //   avoids the crowded top free models. Default is the same Nemotron
 //   family but smaller/faster and far less hammered. The env var on
 //   Vercel is the source of truth.
-// - Scan: vision model, free, image input, same Nemotron family.
-//   Backups if it fails at runtime: google/gemma-4-26b-a4b-it:free
-//   or google/gemma-4-31b-it:free. NOT the Lyria entries (music
-//   models) and NOT openrouter/free (routes unpredictably).
+// - Scan: vision model, free, image input.
+//   google/gemma-4-26b-a4b-it:free is the primary (Dec 2026): the
+//   Nemotron vision model (nvidia/nemotron-3.5-super-vl:free) failed
+//   live testing — it returned no usable identification for two clear
+//   card photos. Gemma-4-31b is the backup. NOT the Lyria entries
+//   (music models) and NOT openrouter/free (routes unpredictably).
 // ------------------------------------------------------------------
 const CHAT_MODEL = process.env.NEMOTRON_MODEL || 'nvidia/nemotron-3.5-lightning:free';
-const VISION_MODEL = process.env.UNO_VISION_MODEL || 'nvidia/nemotron-3.5-super-vl:free';
+const VISION_MODEL = process.env.UNO_VISION_MODEL || 'google/gemma-4-26b-a4b-it:free';
+// Free vision models get rate-limited upstream when everyone uses them
+// (Dec 2026: gemma-4-26b hit a 429 on the first live scan test, and the
+// Nemotron VL model returned no usable identification for two clear
+// card photos). So the scan tries each model in turn until one
+// identifies a card — a crowded model no longer breaks the feature.
+// The env var is the primary; the rest are fallbacks across providers.
+const VISION_MODELS = [...new Set([
+  VISION_MODEL,
+  'google/gemma-4-26b-a4b-it:free',
+  'google/gemma-4-31b-it:free',
+  'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+])];
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 // ------------------------------------------------------------------
@@ -176,10 +191,17 @@ async function callOpenRouter({ model, messages, maxTokens }) {
     throw err;
   }
   const data = await resp.json();
-  const content = data && data.choices && data.choices[0] && data.choices[0].message
-    ? data.choices[0].message.content
-    : '';
-  return typeof content === 'string' ? content : '';
+  // Some providers return message.content as an array of content parts
+  // (e.g. [{type:'text', text:'...'}]) instead of a plain string.
+  // Treating that as empty made every vision model look like it saw
+  // nothing — normalize it to text here.
+  const msg = data && data.choices && data.choices[0] && data.choices[0].message;
+  let content = '';
+  if (msg) {
+    if (typeof msg.content === 'string') content = msg.content;
+    else if (Array.isArray(msg.content)) content = msg.content.map((p) => (p && p.text) || '').join('');
+  }
+  return content;
 }
 
 function extractJsonObject(text) {
@@ -338,25 +360,46 @@ app.post('/api/scan', scanJson, async (req, res) => {
       'Look at this photo. Identify the UNO card shown, if any.',
       'Reply with ONLY a JSON object, no other text:',
       '{"visible": true/false, "colour": "red|yellow|green|blue|wild|none", "value": "the number or card name, e.g. 7, Skip, Reverse, Draw Two, Draw Four, Wild, Flip, Discard All", "cardType": "number|action|wild", "certain": true/false}',
-      'Rules: if no UNO card is clearly visible, set visible=false and certain=false. If you can see a card but cannot read it clearly, say so with certain=false — never guess a number or colour. A card lying face down or half out of frame is not clearly visible.',
+      'Rules: if no UNO card is clearly visible, set visible=false and certain=false. If you can see a card but cannot read it clearly, say so with certain=false — never guess a number or colour. A card lying face down or half out of frame is not clearly visible. A black card IS a UNO card: one showing the four colours is a Wild (colour "wild"), and one that also shows +4 in the corners is a Wild Draw Four (colour "wild", value "Draw Four"). Do not call a black card invisible.',
     ].join('\n');
 
-    const raw = await callOpenRouter({
-      model: VISION_MODEL,
-      messages: [
-        {
-          role: 'user',
-          content: [
-            { type: 'text', text: prompt },
-            { type: 'image_url', image_url: { url: image.slice(0, 2_000_000) } },
+    // Try each vision model in turn until one identifies a card.
+    // A model that is rate-limited (429), returns unusable output, or
+    // wrongly says no card is visible does not end the scan — the
+    // next model gets a try. Only when every model fails do we say
+    // the card is not visible.
+    let identified = null;
+    let modelUsed = null;
+    let lastError = null;
+    for (const model of VISION_MODELS) {
+      try {
+        const raw = await callOpenRouter({
+          model,
+          messages: [
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: prompt },
+                { type: 'image_url', image_url: { url: image.slice(0, 2_000_000) } },
+              ],
+            },
           ],
-        },
-      ],
-      maxTokens: 300,
-    });
+          maxTokens: 300,
+        });
+        const parsed = extractJsonObject(raw);
+        if (parsed && parsed.visible !== false && (parsed.colour || parsed.value)) {
+          identified = parsed;
+          modelUsed = model;
+          break;
+        }
+        lastError = new Error('no usable identification from ' + model);
+      } catch (e) {
+        lastError = e;
+      }
+    }
 
-    const identified = extractJsonObject(raw);
-    if (!identified || identified.visible === false) {
+    if (!identified) {
+      if (lastError) console.error('[API /api/scan]', lastError.message);
       return res.json({
         cardName: null,
         colour: null,
@@ -394,6 +437,7 @@ app.post('/api/scan', scanJson, async (req, res) => {
       rule,
       versions: matchedIds,
       certain,
+      model: modelUsed,
       message: certain
         ? ''
         : 'This is my best read of the photo, but it is not certain — check the card yourself before trusting it.',

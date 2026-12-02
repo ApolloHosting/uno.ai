@@ -39,8 +39,8 @@ npm run dev            # http://localhost:3000
 | Variable | What it is |
 | --- | --- |
 | `OPENROUTER_API_KEY` | OpenRouter key. Lives in Vercel's project settings, never in the repo or the browser. |
-| `NEMOTRON_MODEL` | Chat model (default: `nvidia/nemotron-3-ultra-550b-a55b:free`). |
-| `UNO_VISION_MODEL` | Scan vision model (default: `nvidia/nemotron-3.5-super-vl:free`). |
+| `NEMOTRON_MODEL` | Chat model (default: `nvidia/nemotron-3.5-lightning:free`). |
+| `UNO_VISION_MODEL` | Scan vision model (default: `google/gemma-4-26b-a4b-it:free`). |
 
 The browser never sees the key: the server proxies every AI call.
 
