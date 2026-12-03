@@ -2,10 +2,9 @@
    v2: navigation requests (the HTML shell) are NETWORK-FIRST so a new
    deploy reaches the user on the next open instead of serving the old
    cached shell. Other same-origin files stay stale-while-revalidate. */
-var CACHE = 'unodex-v3';
+var CACHE = 'unodex-v4';
 var SHELL = [
-  '/',
- '/index.html', '/style.css', '/app.js', '/manifest.json',
+  '/', '/index.html', '/style.css', '/app.js', '/manifest.json',
   '/icons/icon-192.png', '/icons/icon-512.png', '/data/versions.json'
 ];
 
